@@ -79,7 +79,7 @@ function Index() {
         <div>
           <img src={logo.url} alt="Método Pizza e Renda" width={140} height={140} className="mb-6 h-28 w-28 rounded-2xl bg-card object-contain p-1 shadow-[var(--shadow-warm)] md:h-32 md:w-32" />
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
-            Você trabalha o mês inteiro. Mas seus sonhos parecem cada vez mais longe.
+            Você trabalha o mês inteiro. Mas seus sonhos parecem cada vez mais longe. Comece seu delivery de pizza em casa.
           </h1>
           <p className="mt-5 text-lg text-muted-foreground">
             O mercado pesa mais no bolso. As contas consomem o salário. E aquela viagem, a reforma da casa ou uma reserva para o futuro vão ficando para depois.
