@@ -12,3 +12,4 @@
 - [x] Wire the Kiwify checkout link (https://pay.kiwify.com.br/Fjaph5N) into the enrollment buttons.
 - [x] Return the page to the version from before the renda-extra repositioning.
 - [x] Undo all of today's page changes and restore the 19/11 version.
+- [x] Apply the approved CLT-focused opening and problem copy, preserving existing media and checkout, and verify desktop/mobile.

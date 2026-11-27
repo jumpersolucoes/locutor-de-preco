@@ -70,14 +70,10 @@ function Index() {
         <div>
           <img src={logo.url} alt="Método Pizza e Renda" width={140} height={140} className="mb-6 h-28 w-28 rounded-2xl bg-card object-contain p-1 shadow-[var(--shadow-warm)] md:h-32 md:w-32" />
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
-            Comece seu delivery de pizza em casa e tenha uma renda extra que pode ir de
-            <span className="my-3 block text-center">
-              <span className="inline-block whitespace-nowrap rounded-lg bg-sun px-3 py-1 text-espresso">2 até 10 mil reais</span>
-              <span className="block">por mês</span>
-            </span>
+            Você trabalha o mês inteiro. Mas seus sonhos parecem cada vez mais longe.
           </h1>
           <p className="mt-5 text-lg text-muted-foreground">
-            Aprenda do zero a preparar pizzas, montar seu cardápio, calcular seus preços e divulgar seu delivery para atrair os primeiros pedidos no seu bairro.
+            O mercado pesa mais no bolso. As contas consomem o salário. E aquela viagem, a reforma da casa ou uma reserva para o futuro vão ficando para depois.
           </p>
           <a href={hasCheckout ? offer.checkoutUrl : "#grade"} className="btn-cta mt-8 w-full sm:w-auto">Quero começar meu delivery</a>
         </div>
@@ -105,6 +101,21 @@ function Index() {
             </svg>
             {somLigado ? "Som ligado — tocar para silenciar" : "Ativar som do vídeo"}
           </button>
+        </div>
+      </section>
+
+      {/* A realidade de quem busca renda extra */}
+      <section className="px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-3xl">
+          <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <p>Você tem emprego, se esforça e cumpre suas responsabilidades. Mesmo assim, sente que depender só do salário está deixando pouco espaço para construir a vida que deseja.</p>
+            <p>Até a aposentadoria, que deveria trazer tranquilidade, virou uma preocupação: quando vou conseguir parar? E será que a renda vai ser suficiente?</p>
+          </div>
+          <h2 className="mt-10 text-3xl font-bold leading-tight md:text-4xl">Você não quer abandonar seu emprego. Quer ter mais opções.</h2>
+          <div className="mt-6 space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <p>Uma renda extra pode ajudar a abrir espaço no orçamento e tirar alguns planos do papel. Mas começar traz dúvidas: o que vender, quanto investir e como conseguir os primeiros clientes?</p>
+            <p>O Método Pizza e Renda ensina você a começar um delivery de pizza em casa: preparar as pizzas, calcular os preços, montar o cardápio e divulgar para pessoas da sua região.</p>
+          </div>
         </div>
       </section>
 
