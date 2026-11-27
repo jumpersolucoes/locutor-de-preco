@@ -97,7 +97,7 @@
   --secondary: var(--espresso);
   --secondary-foreground: var(--cream);
   --muted: oklch(0.94 0.035 82);
-  --muted-foreground: oklch(0.42 0.05 40);
+  --muted-foreground: oklch(0.3 0.06 38);
   --accent: var(--sun);
   --accent-foreground: var(--espresso);
   --destructive: var(--tomato);

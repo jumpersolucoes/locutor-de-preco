@@ -121,7 +121,7 @@ function Index() {
             <p>Você tem emprego, se esforça e cumpre suas responsabilidades. Mesmo assim, sente que depender só do salário está deixando pouco espaço para construir a vida que deseja.</p>
             <p>Até a aposentadoria, que deveria trazer tranquilidade, virou uma preocupação: quando vou conseguir parar? E será que a renda vai ser suficiente?</p>
           </div>
-          <h2 className="mt-10 text-3xl font-bold leading-tight md:text-4xl">Você não quer abandonar seu emprego. Quer ter mais opções.</h2>
+          <h2 className="mt-10 text-3xl font-bold leading-tight md:text-4xl">Para você que não quer abandonar seu emprego, mas quer ter mais opções ou criar seu próprio negócio começando com pouco dinheiro.</h2>
           <div className="mt-6 space-y-6 text-lg leading-relaxed text-muted-foreground">
             <p>Uma renda extra pode ajudar a abrir espaço no orçamento e tirar alguns planos do papel. Mas começar traz dúvidas: o que vender, quanto investir e como conseguir os primeiros clientes?</p>
             <p>O Método Pizza e Renda ensina você a começar um delivery de pizza em casa: preparar as pizzas, calcular os preços, montar o cardápio e divulgar para pessoas da sua região.</p>
@@ -243,7 +243,7 @@ function Index() {
               <p className="font-display text-4xl font-bold leading-tight text-espresso sm:text-5xl md:text-6xl">{offer.price}</p>
             </div>
           )}
-          <p className="mt-5 text-sm opacity-90">O valor é do curso. Ingredientes, utensílios, embalagens e anúncios têm custos separados.</p>
+          <p className="mt-5 text-sm font-semibold">O valor é do curso. Ingredientes, utensílios, embalagens e anúncios têm custos separados.</p>
           {hasCheckout ? (
             <Button asChild className="btn-cta mt-8 h-auto w-full whitespace-normal sm:w-auto">
               <a href={offer.checkoutUrl}>Quero entrar no Método Pizza e Renda</a>
