@@ -57,9 +57,9 @@ const deliverables = [
 ];
 
 const forWho = [
-  "Para quem faz pizza só para a família e nunca vendeu.",
+  "Para quem quer uma renda extra trabalhando de casa.",
   "Para quem nunca fez uma pizza e quer começar do zero.",
-  "Para quem tem emprego e quer renda extra só na sexta e no sábado.",
+  "Para quem tem emprego e quer vender só na sexta e no sábado.",
 ];
 const notForWho = [
   "Para quem já tem pizzaria e quer gestão avançada.",
@@ -172,7 +172,7 @@ function Index() {
       <section className="px-5 py-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-3xl font-bold md:text-4xl">Por que a pizza caseira não vira renda</h2>
-          <p className="mt-5 text-lg text-muted-foreground">Muita gente faz uma pizza boa em casa. A família elogia, os amigos pedem. E mesmo assim a venda não dá dinheiro.</p>
+          <p className="mt-5 text-lg text-muted-foreground">Muita gente tenta fazer renda extra com pizza e desiste no primeiro mês.</p>
           <p className="mt-3 text-lg font-semibold">Quase sempre o motivo é um destes três:</p>
           <ol className="mt-6 space-y-4">
             {problems.map(([t, d], i) => (
