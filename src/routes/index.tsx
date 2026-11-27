@@ -82,9 +82,6 @@ function Index() {
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
             Você trabalha o mês inteiro. Mas seus sonhos parecem cada vez mais longe. Comece seu delivery de pizza em casa.
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Com o Método Pizza e Renda, você aprende a começar um delivery de pizza na cozinha de casa, mesmo do zero, conciliando com seu emprego.
-          </p>
         </div>
         <div>
           <h2 className="mb-3 text-xl font-bold">Conheça o Método Pizza e Renda</h2>
