@@ -84,6 +84,9 @@ function Index() {
           <p className="mt-5 text-lg text-muted-foreground">
             O mercado pesa mais no bolso. As contas consomem o salário. E aquela viagem, a reforma da casa ou uma reserva para o futuro vão ficando para depois.
           </p>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Com o Método Pizza e Renda, você aprende a começar um delivery de pizza na cozinha de casa, mesmo do zero, conciliando com seu emprego.
+          </p>
         </div>
         <div>
           <h2 className="mb-3 text-xl font-bold">Conheça o Método Pizza e Renda</h2>
@@ -133,7 +136,7 @@ function Index() {
       <section className="bg-muted px-5 py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold md:text-4xl">Pizza é um mercado bilionário no Brasil</h2>
-          <p className="mt-4 font-display text-xl font-bold text-tomato md:text-2xl">Esse fim de semana é certeza que seu vizinho vai pedir uma pizza, pode ser a sua.</p>
+          <p className="mt-4 font-display text-xl font-bold text-tomato md:text-2xl">Neste fim de semana, alguém no seu bairro pode pedir uma pizza. Pode ser a sua.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="rounded-3xl border-t-8 border-tomato bg-card p-7 shadow-[var(--shadow-warm)]">
               <p className="font-display text-5xl font-bold text-tomato">R$ 11 bilhões</p>
@@ -238,6 +241,20 @@ function Index() {
 
       <FaqSection />
 
+      {/* Garantia antes da matrícula */}
+      <section className="bg-cream px-5 py-20">
+        <div className="mx-auto max-w-3xl rounded-3xl border-4 border-gold bg-card p-8 shadow-[var(--shadow-warm)] md:p-12">
+          <div className="flex items-center gap-4">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold font-display text-2xl font-bold text-espresso">7</span>
+            <h2 className="text-2xl font-bold text-espresso md:text-4xl">Garantia incondicional de 7 dias</h2>
+          </div>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Entre no curso, assista às aulas e teste as receitas. Se em até 7 dias você achar que o Método Pizza e Renda não é para você, é só pedir o reembolso que devolvemos 100% do valor pago, sem perguntas e sem burocracia.
+          </p>
+           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Não garantimos retornos financeiros por depender de diversos fatores.</p>
+        </div>
+      </section>
+
       {/* 5. Matrícula */}
       <section className="bg-espresso px-5 py-20 text-center text-cream">
         <div className="mx-auto max-w-2xl">
@@ -256,20 +273,6 @@ function Index() {
           ) : (
             <p className="mt-8 rounded-full border border-gold/50 px-6 py-4 font-display text-lg">Matrículas abrem em breve</p>
           )}
-        </div>
-      </section>
-
-      {/* 6. Garantia */}
-      <section className="bg-cream px-5 py-20">
-        <div className="mx-auto max-w-3xl rounded-3xl border-4 border-gold bg-card p-8 shadow-[var(--shadow-warm)] md:p-12">
-          <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold font-display text-2xl font-bold text-espresso">7</span>
-            <h2 className="text-2xl font-bold text-espresso md:text-4xl">Garantia incondicional de 7 dias</h2>
-          </div>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Entre no curso, assista às aulas e teste as receitas. Se em até 7 dias você achar que o Método Pizza e Renda não é para você, é só pedir o reembolso que devolvemos 100% do valor pago, sem perguntas e sem burocracia.
-          </p>
-           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Não garantimos retornos financeiros por depender de diversos fatores.</p>
         </div>
       </section>
 

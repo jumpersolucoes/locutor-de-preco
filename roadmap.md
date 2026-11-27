@@ -21,3 +21,5 @@
 - [x] Keep only the Facebook click-by-click heading and phrase; remove the four step cards.
 - [x] Add the neighbor-pizza phrase under the market heading.
 - [x] Reduce the initial investment estimate in the FAQ to R$ 1,500.
+- [x] Connect the opening to the solution, soften the neighbor claim, and move the guarantee before enrollment; verify desktop/mobile.
+- [x] Inspect the uploaded page-creation skill and explain whether it is the skill previously referenced.
