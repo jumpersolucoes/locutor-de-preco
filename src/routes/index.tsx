@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Método Pizza e Renda — delivery de pizza na cozinha de casa" },
+      { title: "Método Pizza e Renda: delivery de pizza na cozinha de casa" },
       { name: "description", content: "Aprenda do zero a preparar pizzas, montar cardápio, precificar e divulgar seu delivery no bairro." },
       { property: "og:title", content: "Método Pizza e Renda" },
       { property: "og:description", content: "Comece seu delivery de pizza na cozinha de casa." },
@@ -107,7 +107,7 @@ function Index() {
                 <path d="M22 9l-6 6M16 9l6 6" />
               )}
             </svg>
-            {somLigado ? "Som ligado — tocar para silenciar" : "Ativar som do vídeo"}
+            {somLigado ? "Som ligado, tocar para silenciar" : "Ativar som do vídeo"}
           </button>
         </div>
       </section>
