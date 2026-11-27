@@ -19,3 +19,4 @@
 - [x] Strengthen the color of small/secondary text for readability.
 - [x] Add the "Nosso diferencial" click-by-click Facebook screen walkthrough with four numbered steps.
 - [x] Keep only the Facebook click-by-click heading and phrase; remove the four step cards.
+- [x] Add the neighbor-pizza phrase under the market heading.

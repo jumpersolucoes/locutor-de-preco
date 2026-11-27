@@ -133,6 +133,7 @@ function Index() {
       <section className="bg-muted px-5 py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold md:text-4xl">Pizza é um mercado bilionário no Brasil</h2>
+          <p className="mt-4 font-display text-xl font-bold text-tomato md:text-2xl">Esse fim de semana é certeza que seu vizinho vai pedir uma pizza, pode ser a sua.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="rounded-3xl border-t-8 border-tomato bg-card p-7 shadow-[var(--shadow-warm)]">
               <p className="font-display text-5xl font-bold text-tomato">R$ 11 bilhões</p>
