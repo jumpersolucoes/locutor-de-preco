@@ -14,6 +14,7 @@ import { offer } from "@/config/offer";
 import { learningPlan } from "@/config/learning-plan";
 import { FaqSection } from "@/components/faq-section";
 import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,6 +56,40 @@ const methodSteps = [
   ["Calcular custos e preços", "Considere ingredientes, embalagens e taxas para definir o preço de venda."],
   ["Montar o cardápio", "Organize os sabores e prepare sua loja nas plataformas de delivery."],
   ["Buscar as primeiras 20 vendas", `Divulgue seu cardápio para quem mora perto e trabalhe com a meta de vender suas primeiras ${learningPlan.initialSalesTarget} pizzas.`],
+];
+
+const internalDialogue = [
+  "O salário já está apertado. Será que consigo começar sem fazer uma dívida?",
+  "Saio do trabalho cansado. Onde vou encontrar tempo para aprender e produzir?",
+  "E se a pizza ficar boa, mas ninguém descobrir que eu estou vendendo?",
+];
+
+const objections = [
+  {
+    question: "Meu trabalho toma quase todo o meu tempo. Como vou conseguir?",
+    answer: "A proposta foi pensada para quem não quer abandonar o emprego. Você pode organizar os horários de estudo e produção conforme sua rotina e começar em pequena escala, inclusive só nas noites de fim de semana.",
+  },
+  {
+    question: "Nunca fiz pizza. Vou conseguir acompanhar?",
+    answer: "O conteúdo começa pelos utensílios, pela primeira compra e pelo preparo da massa, e segue até a hora de rechear e assar. Se travar em alguma etapa, você pode tirar dúvidas com um pizzaiolo pelo WhatsApp.",
+  },
+  {
+    question: "E se eu não tiver muito dinheiro para montar a operação?",
+    answer: "Você pode começar usando o forno do seu fogão e aproveitando a estrutura que já tem em casa. A estimativa para uma operação inicial enxuta é de aproximadamente R$ 1.500, mas esse valor varia conforme os utensílios disponíveis, os preços da sua região e a quantidade que pretende produzir.",
+  },
+  {
+    question: "Por que comprar se existem receitas grátis na internet?",
+    answer: "Uma receita avulsa mostra parte do preparo. O curso reúne massa, recheios, ficha técnica, precificação, cardápio, plataformas de delivery e anúncios, além do acompanhamento pelo WhatsApp, para você não precisar juntar cada etapa sozinho.",
+  },
+];
+
+const includedItems = [
+  "Aulas de utensílios, primeira compra, massa, insumos, recheio e forno",
+  "Cardápio com 18 sabores",
+  "Planilha de precificação e ficha técnica",
+  "Criação da loja no iFood e na 99Food, conforme a disponibilidade das plataformas na sua região",
+  "Aulas de anúncios no Instagram e no Facebook",
+  "Acompanhamento pelo WhatsApp com um pizzaiolo e um gestor de tráfego profissional",
 ];
 
 function Index() {
@@ -163,6 +198,23 @@ function Index() {
         </div>
       </section>
 
+      {/* Diálogo interno */}
+      <section aria-labelledby="dialogo-interno-title" className="px-5 py-20">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">O que passa pela sua cabeça</p>
+          <h2 id="dialogo-interno-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Depois do expediente, a dúvida aparece: dá para começar sem largar o emprego?</h2>
+          <ul className="mt-10 space-y-6">
+            {internalDialogue.map((thought) => (
+              <li key={thought} className="border-l-2 border-gold pl-5 font-display text-xl leading-relaxed text-espresso md:text-2xl">“{thought}”</li>
+            ))}
+          </ul>
+          <div className="mt-10 border-t border-border pt-8">
+            <p className="text-lg leading-relaxed text-muted-foreground">Você pode começar em casa, em pequena escala, sem montar uma pizzaria. O curso reúne o preparo, os custos e a divulgação para você entender cada etapa antes de investir mais.</p>
+            <p className="mt-5 font-display text-2xl font-bold leading-relaxed text-tomato">Em vez de procurar uma receita aqui e uma dica de venda ali, você segue um único caminho para tirar o delivery do papel.</p>
+          </div>
+        </div>
+      </section>
+
       {/* 3. Diferencial */}
       <section className="bg-espresso px-5 py-20 text-cream">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
@@ -235,6 +287,22 @@ function Index() {
         </div>
       </section>
 
+      {/* Quebra das 4 objeções */}
+      <section aria-labelledby="objecoes-title" className="bg-muted px-5 py-20">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Dúvidas antes de começar</p>
+          <h2 id="objecoes-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Quatro respostas para quem quer tirar o delivery do papel sem dar um passo maior que a estrutura de casa</h2>
+          <div className="mt-10 divide-y divide-border border-y border-border">
+            {objections.map(({ question, answer }, index) => (
+              <article key={question} className="py-7">
+                <h3 className="text-xl font-bold leading-relaxed"><span className="mr-2 font-display text-tomato">{String(index + 1).padStart(2, "0")}</span>{question}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <FaqSection />
 
       {/* Garantia antes da matrícula */}
@@ -252,23 +320,36 @@ function Index() {
       </section>
 
       {/* 5. Matrícula */}
-      <section className="bg-espresso px-5 py-20 text-center text-cream">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-3xl font-bold text-sun md:text-5xl">Seu primeiro delivery pode começar na sua cozinha</h2>
-          <p className="mt-5 text-lg opacity-90">Aprenda a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
-          {offer.price && (
-            <div className="mt-8 rounded-panel border border-gold/40 bg-card p-7 shadow-[var(--shadow-subtle)]">
-              <p className="font-display text-4xl font-bold leading-tight text-espresso sm:text-5xl md:text-6xl">{offer.price}</p>
-            </div>
-          )}
-          <p className="mt-5 text-sm font-semibold">O valor é do curso. Ingredientes, utensílios, embalagens e anúncios têm custos separados.</p>
-          {hasCheckout ? (
-            <Button asChild className="btn-cta mt-8 h-auto w-full whitespace-normal sm:w-auto">
-              <a href={offer.checkoutUrl}>Quero entrar no Método Pizza e Renda</a>
-            </Button>
-          ) : (
-            <p className="mt-8 rounded-full border border-gold/50 px-6 py-4 font-display text-lg">Matrículas abrem em breve</p>
-          )}
+      <section id="oferta" className="scroll-mt-4 bg-espresso px-5 py-20 text-center text-cream">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.15em] text-sun">Sua matrícula</p>
+          <h2 className="mt-4 text-3xl font-bold text-sun md:text-5xl">Recapitulando o que você recebe no Método Pizza e Renda</h2>
+          <ul className="mt-10 border-y border-gold/25 text-left">
+            {includedItems.map((item) => (
+              <li key={item} className="flex items-start gap-3 border-b border-gold/25 py-5 last:border-b-0">
+                <Check aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-sun" />
+                <span className="leading-relaxed">{item}</span>
+                <span className="ml-auto shrink-0 pl-3 text-sm font-bold text-sun">Incluído</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-12 max-w-2xl">
+            <h3 className="text-3xl font-bold text-sun md:text-4xl">Seu primeiro delivery pode começar na sua cozinha</h3>
+            <p className="mt-5 text-lg opacity-90">Aprenda a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
+            {offer.price && (
+              <div className="mt-8 rounded-panel border border-gold/40 bg-card p-7 shadow-[var(--shadow-subtle)]">
+                <p className="font-display text-4xl font-bold leading-tight text-espresso sm:text-5xl md:text-6xl">{offer.price}</p>
+              </div>
+            )}
+            <p className="mt-5 text-sm font-semibold">O valor é do curso. Ingredientes, utensílios, embalagens e anúncios têm custos separados.</p>
+            {hasCheckout ? (
+              <Button asChild className="btn-cta mt-8 h-auto w-full whitespace-normal sm:w-auto">
+                <a href={offer.checkoutUrl}>Quero entrar no Método Pizza e Renda</a>
+              </Button>
+            ) : (
+              <p className="mt-8 rounded-full border border-gold/50 px-6 py-4 font-display text-lg">Matrículas abrem em breve</p>
+            )}
+          </div>
         </div>
       </section>
 

@@ -26,3 +26,4 @@
 - [x] Shorten the pain explanation and include first-week pizza preparation and a 20-pizza sales goal in the concrete steps; verify desktop/mobile.
 - [x] Make the page cards more discreet with lighter borders, subtler shadows and smaller corner radii; verify desktop/mobile.
 - [x] Rewrite the module descriptions as curiosity-building questions grounded in the actual course contents; verify desktop/mobile.
+- [x] Add the internal-dialogue section, four purchase objections and the value stack before the confirmed price; verify desktop/mobile.
