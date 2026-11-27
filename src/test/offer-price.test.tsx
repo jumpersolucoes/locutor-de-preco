@@ -6,18 +6,21 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// Confirmed offer: 12x de R$ 19,90 ou R$ 199,00 à vista; no struck-through reference price.
+// Values the user confirmed for the offer: reference price, promotional price, label.
 describe("Oferta na landing page", () => {
-  it("mostra 12x de R$ 19,90", () => {
+  it("mostra o preço promocional de R$ 199,00", () => {
     render(<Page />);
-    expect(screen.getAllByText("12x de R$ 19,90").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("R$ 199,00").length).toBeGreaterThan(0);
   });
-  it("mostra R$ 199,00 à vista", () => {
+
+  it("mostra o preço de referência de R$ 999,99 riscado", () => {
     render(<Page />);
-    expect(screen.getAllByText("ou R$ 199,00 à vista").length).toBeGreaterThan(0);
+    const reference = screen.getAllByText("R$ 999,99")[0];
+    expect(reference?.className).toContain("line-through");
   });
-  it("não mostra o preço riscado de R$ 999,99", () => {
+
+  it("mostra o aviso de oferta por tempo limitado", () => {
     render(<Page />);
-    expect(screen.queryByText(/999,99/)).toBeNull();
+    expect(screen.getAllByText("Oferta por tempo limitado").length).toBeGreaterThan(0);
   });
 });

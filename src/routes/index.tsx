@@ -17,9 +17,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Método Pizza e Renda — delivery de pizza na cozinha de casa" },
-      { name: "description", content: "Venda as primeiras 30 pizzas da sua cozinha, só na sexta e no sábado. Aulas curtas, da massa ao anúncio." },
+      { name: "description", content: "Aprenda do zero a preparar pizzas, montar cardápio, precificar e divulgar seu delivery no bairro." },
       { property: "og:title", content: "Método Pizza e Renda" },
-      { property: "og:description", content: "Venda as primeiras 30 pizzas da sua cozinha, só na sexta e no sábado." },
+      { property: "og:description", content: "Comece seu delivery de pizza na cozinha de casa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -27,49 +27,28 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const stats = [
-  { n: "R$ 11 bilhões", t: "movimentados pela categoria pizza no Brasil em 12 meses", c: "text-tomato", b: "border-tomato", src: "Fonte: Instituto Foodservice Brasil, com dados da Circana", href: "https://foodbiz.com.br/dados-ifb/dia-da-pizza-consumo-foodservice-dados-crest-ifb/" },
-  { n: "50 milhões", t: "de pedidos de pizza no iFood no primeiro semestre de 2026", c: "text-gold", b: "border-gold", src: "Fonte: levantamento do iFood divulgado pela CNN Brasil", href: "https://www.cnnbrasil.com.br/economia/money/negocios/dia-da-pizza-ifood-tem-50-milhoes-de-pedidos-no-1o-semestre/" },
-  { n: "95%", t: "dos pedidos de pizza são no jantar, e 62% das pessoas preferem pedir de sexta a domingo", c: "text-tomato", b: "border-tomato", src: "Fontes: Mercado & Consumo e InfoMoney" },
-];
-
-const problems = [
-  ["A pizza sai diferente a cada vez.", "Um dia a massa fica boa, no outro fica dura. Cliente que recebe uma pizza ruim não pede de novo."],
-  ["O ingrediente some sem controle.", "Sem porção certa, o queijo e o recheio acabam antes da hora e o custo de cada pizza dispara."],
-  ["O preço está errado.", "A pizza sai a R$ 35, mas ninguém contou o gás, a embalagem e a taxa do aplicativo. No fim do sábado, não sobrou nada."],
-];
-
 const modules = [
-  ["Utensílios", "o que você precisa ter na cozinha para começar, aproveitando o que já tem em casa."],
-  ["Massa", "a massa do Gil, passo a passo."],
-  ["Processar os insumos", "como cortar, porcionar e guardar os ingredientes para montar rápido no dia da venda."],
-  ["Rechear", "a quantidade certa de cada recheio, para a pizza ficar bonita e o custo não fugir do controle."],
-  ["Assar", "o ponto certo no forno, para a pizza sair dourada e chegar boa na casa do cliente."],
+  ["Utensílios", "Identifique o que é essencial para começar e o que pode ficar para depois."],
+  ["Primeira compra", "Monte sua lista inicial de ingredientes e embalagens de acordo com o volume que pretende produzir."],
+  ["Preparar a massa", "Aprenda a misturar, sovar, fermentar, porcionar e abrir a massa."],
+  ["Processar insumos", "Organize o preparo e o porcionamento de molhos, queijos e recheios."],
+  ["Rechear e assar", "Aprenda a distribuir os ingredientes, controlar o ponto da massa e finalizar a pizza para entrega."],
+  ["Montar um cardápio com 18 sabores", "Aprenda a preparar 18 sabores e a organizar o cardápio do seu delivery."],
+  ["Planilha de precificação", "Calcule o preço de venda considerando ingredientes, embalagem, taxas e margem desejada."],
+  ["Ficha técnica", "Registre ingredientes, quantidades, rendimento e custo por receita."],
+  ["Criar sua loja no iFood e na 99Food", "Entenda o cadastro, organize o perfil da loja e prepare o cardápio para publicar conforme a disponibilidade das plataformas na sua região."],
+  ["Tráfego pago", "Aprenda a criar anúncios no Instagram e no Facebook para atrair clientes da sua região para o seu delivery."],
+  ["Acompanhamento pelo WhatsApp", "Tire suas dúvidas com um pizzaiolo e um gestor de tráfego profissional pelo WhatsApp."],
 ];
 
-const deliverables = [
-  ["5 aulas em vídeo", "utensílios, massa, processar os insumos, rechear e assar."],
-  ["Aula de tráfego pago", "o anúncio feito na tela real do Facebook, clique por clique, para a sua pizza chegar no bairro inteiro."],
-  ["Aulas bônus surpresa", "conteúdos extras liberados dentro do curso."],
-  ["PDF Lista de Utensílios", "tudo o que você precisa ter na cozinha, para conferir item por item."],
-  ["PDF Lista de Insumos", "o que comprar para começar, pronto para levar ao mercado."],
-  ["Planilha de Precificação", "você coloca o custo de cada ingrediente e ela mostra o preço certo de cada pizza."],
-];
-
-const forWho = [
-  "Para quem faz pizza só para a família e nunca vendeu.",
-  "Para quem nunca fez uma pizza e quer começar do zero.",
-  "Para quem tem emprego e quer renda extra só na sexta e no sábado.",
-];
-const notForWho = [
-  "Para quem já tem pizzaria e quer gestão avançada.",
-  "Para quem procura dinheiro rápido sem trabalhar.",
-  "Para quem não tem nenhuma noite livre na semana.",
+const steps = [
+  ["Crie o anúncio", "com fotos, vídeos e uma oferta clara."],
+  ["Escolha a região", "que seu delivery consegue atender."],
+  ["Acompanhe os resultados", "para decidir o que ajustar e onde investir."],
 ];
 
 function Index() {
   const hasCheckout = Boolean(offer.checkoutUrl);
-  const ctaHref = hasCheckout ? offer.checkoutUrl : "#metodo";
   const heroRef = useRef<HTMLVideoElement>(null);
   const [somLigado, setSomLigado] = useState(false);
 
@@ -86,14 +65,21 @@ function Index() {
 
   return (
     <main className="overflow-x-hidden">
-      {/* 1. Topo */}
+      {/* 1. Hero */}
       <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-6 md:grid-cols-2 md:items-center md:pt-10">
         <div>
           <img src={logo.url} alt="Método Pizza e Renda" width={140} height={140} className="mb-6 h-28 w-28 rounded-2xl bg-card object-contain p-1 shadow-[var(--shadow-warm)] md:h-32 md:w-32" />
-          <h1 className="text-3xl font-bold leading-tight md:text-5xl">Venda as primeiras 30 pizzas da sua cozinha, só na sexta e no sábado.</h1>
-          <p className="mt-5 text-lg text-muted-foreground">O caminho que eu usei quando era CLT e o salário acabava antes das contas. Hoje eu tenho 4 lojas. Tudo em aulas curtas, da massa ao anúncio.</p>
-          <a href={ctaHref} className="btn-cta mt-8 w-full sm:w-auto">Quero vender minhas primeiras pizzas</a>
-          <p className="mt-3 text-sm font-semibold text-muted-foreground">Acesso imediato · Garantia de 7 dias · 12x de R$ 19,90</p>
+          <h1 className="text-3xl font-bold leading-tight md:text-5xl">
+            Comece seu delivery de pizza em casa e tenha uma renda extra que pode ir de
+            <span className="my-3 block text-center">
+              <span className="inline-block whitespace-nowrap rounded-lg bg-sun px-3 py-1 text-espresso">2 até 10 mil reais</span>
+              <span className="block">por mês</span>
+            </span>
+          </h1>
+          <p className="mt-5 text-lg text-muted-foreground">
+            Aprenda do zero a preparar pizzas, montar seu cardápio, calcular seus preços e divulgar seu delivery para atrair os primeiros pedidos no seu bairro.
+          </p>
+          <a href={hasCheckout ? offer.checkoutUrl : "#grade"} className="btn-cta mt-8 w-full sm:w-auto">Quero começar meu delivery</a>
         </div>
         <div>
           <video controls playsInline preload="metadata" poster={chamadaPoster.url} width={1280} height={720} aria-label="Apresentação do Método Pizza e Renda" className="w-full rounded-3xl border-4 border-gold object-cover shadow-[var(--shadow-warm)]">
@@ -122,74 +108,81 @@ function Index() {
         </div>
       </section>
 
-      {/* 2. O problema */}
-      <section className="bg-cream px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-espresso">
-          <h2 className="text-3xl font-bold md:text-4xl">A conta não fecha mais</h2>
-          <div className="mt-6 space-y-4 text-lg text-muted-foreground">
-            <p>Todo mês o mercado fica mais caro. A conta de luz sobe, o aluguel sobe, a gasolina sobe. O salário não acompanha.</p>
-            <p>E a distância entre o que você sonha e o que você ganha fica maior a cada dia: a viagem com a família, a casa própria, a escola dos filhos.</p>
-            <p>Até a aposentadoria ficou mais longe e mais difícil. Contar só com ela para ter folga deixou de ser um plano seguro.</p>
-          </div>
-          <p className="mt-8 rounded-3xl border-l-8 border-tomato bg-card p-6 text-xl font-bold shadow-[var(--shadow-warm)]">Por isso tanta gente está buscando uma segunda renda. E muitas vezes ela está mais perto do que parece: na cozinha de casa.</p>
-        </div>
-      </section>
-
-      {/* 3. A oportunidade */}
+      {/* 2. Mercado */}
       <section className="bg-muted px-5 py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold md:text-4xl">Pizza é um mercado bilionário no Brasil</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {stats.map((s) => (
-              <div key={s.n} className={`rounded-3xl border-t-8 ${s.b} bg-card p-7 shadow-[var(--shadow-warm)]`}>
-                <p className={`font-display text-5xl font-bold ${s.c}`}>{s.n}</p>
-                <p className="mt-3 text-lg">{s.t}</p>
-                {s.href ? (
-                  <a className="mt-4 inline-block text-sm font-semibold underline" target="_blank" rel="noopener noreferrer" href={s.href}>{s.src}</a>
-                ) : (
-                  <p className="mt-4 text-sm font-semibold">{s.src}</p>
-                )}
-              </div>
-            ))}
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-3xl border-t-8 border-tomato bg-card p-7 shadow-[var(--shadow-warm)]">
+              <p className="font-display text-5xl font-bold text-tomato">R$ 11 bilhões</p>
+              <p className="mt-3 text-lg">movimentados pela categoria pizza no foodservice brasileiro nos 12 meses encerrados em março de 2026.</p>
+              <a className="mt-4 inline-block text-sm font-semibold underline" target="_blank" rel="noopener noreferrer" href="https://foodbiz.com.br/dados-ifb/dia-da-pizza-consumo-foodservice-dados-crest-ifb/">Fonte: Instituto Foodservice Brasil, com dados da Circana</a>
+            </div>
+            <div className="rounded-3xl border-t-8 border-gold bg-card p-7 shadow-[var(--shadow-warm)]">
+              <p className="font-display text-5xl font-bold text-gold">+50 milhões</p>
+              <p className="mt-3 text-lg">de pedidos de pizza pelo iFood no primeiro semestre de 2026, uma média de cerca de <strong>8,3 milhões por mês</strong>.</p>
+              <a className="mt-4 inline-block text-sm font-semibold underline" target="_blank" rel="noopener noreferrer" href="https://www.cnnbrasil.com.br/economia/money/negocios/dia-da-pizza-ifood-tem-50-milhoes-de-pedidos-no-1o-semestre/">Fonte: levantamento do iFood divulgado pela CNN Brasil</a>
+            </div>
           </div>
-          <p className="mt-8 text-lg font-semibold">O brasileiro come pizza toda semana. E o horário que mais vende é justamente quando você está livre do trabalho.</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="rounded-3xl border-t-8 border-tomato bg-card p-7 shadow-[var(--shadow-warm)]">
+              <p className="font-display text-5xl font-bold text-tomato">62%</p>
+              <p className="mt-3 text-lg">dos brasileiros preferem pedir pizza entre sexta e domingo no iFood, e o <strong>sábado</strong> é o dia com mais compras. Dá para começar só nas noites de fim de semana, sem largar o emprego.</p>
+              <p className="mt-4 text-sm font-semibold">Fonte: InfoMoney</p>
+            </div>
+            <div className="rounded-3xl border-t-8 border-gold bg-card p-7 shadow-[var(--shadow-warm)]">
+              <p className="font-display text-5xl font-bold text-gold">95%</p>
+              <p className="mt-3 text-lg">dos pedidos de pizza no iFood acontecem no <strong>jantar</strong>, considerando todos os dias da semana.</p>
+              <p className="mt-4 text-sm font-semibold">Fonte: Mercado & Consumo</p>
+            </div>
+            <div className="rounded-3xl border-t-8 border-tomato bg-card p-7 shadow-[var(--shadow-warm)]">
+              <p className="font-display text-5xl font-bold text-tomato">Bairro</p>
+              <p className="mt-3 text-lg">As <strong>pizzarias de bairro</strong> são as preferidas dos brasileiros. Vender para quem mora perto é exatamente o que o método ensina.</p>
+              <p className="mt-4 text-sm font-semibold">Fonte: pesquisa do Instituto Foodservice Brasil</p>
+            </div>
+          </div>
+          <p className="mt-8 text-lg font-semibold">O Método Pizza e Renda ensina como começar em pequena escala e apresentar seu cardápio a quem pode comprar de você no seu bairro.</p>
         </div>
       </section>
 
-      {/* 4. A virada */}
+      {/* 3. Diferencial */}
       <section className="bg-espresso px-5 py-20 text-cream">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
-          <div className="space-y-4 text-lg">
-            <p className="font-display text-2xl font-bold text-sun md:text-3xl">O Método Pizza e Renda é organizado em passos, para você ir do zero ao primeiro pedido.</p>
+          <div>
+            <span className="inline-block rounded-full bg-tomato px-4 py-1 text-sm font-bold uppercase tracking-wide">Nosso diferencial</span>
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-sun md:text-5xl">Aprenda a colocar sua pizza na frente de quem mora perto de você</h2>
+            <p className="mt-5 text-lg opacity-90">
+              No Método Pizza e Renda, você aprende a criar anúncios pagos no Instagram e no Facebook para divulgar seu cardápio na sua região. Veja como produzir fotos e vídeos que abrem o apetite, definir um orçamento de teste e acompanhar quais anúncios geram conversas e pedidos.
+            </p>
+            <ol className="mt-8 space-y-4">
+              {steps.map(([t, d], i) => (
+                <li key={t} className="flex gap-4 rounded-2xl border border-gold/40 p-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold font-display text-xl font-bold text-espresso">{i + 1}</span>
+                  <p className="min-w-0 pt-2"><strong className="text-sun">{t}</strong> {d}</p>
+                </li>
+              ))}
+            </ol>
           </div>
+          <div className="relative">
+            <img src={phoneAd} alt="Ilustração de anúncio de pizza no celular" width={1024} height={1024} loading="lazy" className="w-full rounded-3xl" />
+            <span className="pointer-events-none absolute bottom-3 right-4 text-[10px] font-medium tracking-wide text-cream/35">Imagens ilustrativas</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Vídeo do meio */}
+      <section className="px-5 pt-20">
+        <div className="mx-auto max-w-3xl">
           <video controls playsInline preload="metadata" poster={meioPoster.url} width={1280} height={720} aria-label="Vídeo do Método Pizza e Renda" className="w-full rounded-3xl border-4 border-gold object-cover shadow-[var(--shadow-warm)]">
             <source src={meioVideo.url} type="video/mp4" />
           </video>
         </div>
       </section>
 
-      {/* 5. Por que não vira renda */}
-      <section className="px-5 py-20">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold md:text-4xl">Por que a pizza caseira não vira renda</h2>
-          <p className="mt-5 text-lg text-muted-foreground">Muita gente faz uma pizza boa em casa. A família elogia, os amigos pedem. E mesmo assim a venda não dá dinheiro.</p>
-          <p className="mt-3 text-lg font-semibold">Quase sempre o motivo é um destes três:</p>
-          <ol className="mt-6 space-y-4">
-            {problems.map(([t, d], i) => (
-              <li key={t} className="flex gap-4 rounded-3xl border-2 border-border bg-card p-5 shadow-[var(--shadow-warm)]">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-tomato font-display text-xl font-bold text-cream">{i + 1}</span>
-                <p className="min-w-0 pt-1"><strong className="block text-lg">{t}</strong> <span className="text-muted-foreground">{d}</span></p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 rounded-3xl border-l-8 border-gold bg-card p-6 text-xl font-bold shadow-[var(--shadow-warm)]">Nenhum desses erros é falta de talento. Eles são falta de método.</p>
-        </div>
-      </section>
-
-      {/* 6. O método */}
-      <section id="metodo" className="scroll-mt-4 bg-muted px-5 py-20">
+      {/* 4. Grade */}
+      <section id="grade" className="scroll-mt-4 px-5 py-20">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold md:text-4xl">O método em 5 etapas, uma aula para cada</h2>
+          <h2 className="text-3xl font-bold md:text-4xl">Da primeira compra aos primeiros pedidos</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {modules.map(([t, d], i) => (
               <article key={t} className="rounded-3xl border-2 border-border bg-card p-6 shadow-[var(--shadow-warm)]">
@@ -202,90 +195,39 @@ function Index() {
         </div>
       </section>
 
-      {/* 7. O que você recebe */}
-      <section className="bg-espresso px-5 py-20 text-cream">
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
-          <div>
-            <h2 className="text-3xl font-bold leading-tight text-sun md:text-5xl">O que você recebe</h2>
-            <ul className="mt-8 space-y-4">
-              {deliverables.map(([t, d]) => (
-                <li key={t} className="rounded-2xl border border-gold/40 p-4">
-                  <strong className="text-sun">{t}:</strong> {d}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative">
-            <img src={phoneAd} alt="Ilustração de anúncio de pizza no celular" width={1024} height={1024} loading="lazy" className="w-full rounded-3xl" />
-            <span className="pointer-events-none absolute bottom-3 right-4 text-[10px] font-medium tracking-wide text-cream/35">Imagens ilustrativas</span>
-          </div>
-        </div>
-      </section>
+      <FaqSection />
 
-      {/* 8. Quem ensina */}
-      <section className="px-5 py-20">
-        <div className="mx-auto max-w-3xl rounded-3xl border-4 border-gold bg-card p-8 shadow-[var(--shadow-warm)] md:p-12">
-          <h2 className="text-3xl font-bold md:text-4xl">Quem ensina</h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Gil. Foi CLT e conhece o salário que acaba no dia 20. Faz pizza há mais de 10 anos, começou na cozinha de casa e hoje tem 4 lojas físicas.</p>
-        </div>
-      </section>
-
-      {/* 9. Para quem é */}
-      <section className="bg-muted px-5 py-20">
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border-t-8 border-gold bg-card p-7 shadow-[var(--shadow-warm)]">
-            <h2 className="text-2xl font-bold md:text-3xl">Para quem é</h2>
-            <ul className="mt-5 space-y-3 text-lg">
-              {forWho.map((t) => <li key={t} className="flex gap-3"><span aria-hidden="true" className="font-bold text-gold">✓</span>{t}</li>)}
-            </ul>
-          </div>
-          <div className="rounded-3xl border-t-8 border-tomato bg-card p-7 shadow-[var(--shadow-warm)]">
-            <h2 className="text-2xl font-bold md:text-3xl">Para quem não é</h2>
-            <ul className="mt-5 space-y-3 text-lg">
-              {notForWho.map((t) => <li key={t} className="flex gap-3"><span aria-hidden="true" className="font-bold text-tomato">✕</span>{t}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Investimento */}
+      {/* 5. Matrícula */}
       <section className="bg-espresso px-5 py-20 text-center text-cream">
         <div className="mx-auto max-w-2xl">
-          <h2 className="text-3xl font-bold text-sun md:text-5xl">Investimento</h2>
+          <h2 className="text-3xl font-bold text-sun md:text-5xl">Seu primeiro delivery pode começar na sua cozinha</h2>
+          <p className="mt-5 text-lg opacity-90">Aprenda a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
           {offer.price && (
-            <div className="mt-8 rounded-3xl border-4 border-gold bg-card p-7 text-espresso shadow-[var(--shadow-warm)]">
-              <p className="font-display text-5xl font-bold leading-none sm:text-6xl md:text-7xl">{offer.installments}</p>
-              <p className="mt-4 font-display text-2xl font-bold">ou {offer.price} à vista</p>
-              <p className="mt-4 text-lg text-muted-foreground">É menos do que você cobraria por 5 pizzas.</p>
+            <div className="mt-8 rounded-3xl border-4 border-gold bg-card p-7 shadow-[var(--shadow-warm)]">
+              <span className="inline-block rounded-full bg-tomato px-5 py-1.5 text-base font-bold uppercase tracking-wide text-cream">{offer.offerLabel}</span>
+              {offer.originalPrice && <p className="mt-5 font-display text-2xl font-bold text-muted-foreground line-through">{offer.originalPrice}</p>}
+              <p className="mt-1 font-display text-6xl font-bold leading-none text-espresso sm:text-7xl md:text-8xl">{offer.price}</p>
             </div>
           )}
           {hasCheckout ? (
-            <a href={offer.checkoutUrl} className="btn-cta mt-8 w-full sm:w-auto">Quero começar agora</a>
+            <a href={offer.checkoutUrl} className="btn-cta mt-8 w-full sm:w-auto">Quero entrar no Método Pizza e Renda</a>
           ) : (
             <p className="mt-8 rounded-full border border-gold/50 px-6 py-4 font-display text-lg">Matrículas abrem em breve</p>
           )}
         </div>
       </section>
 
-      {/* 11. Garantia */}
+      {/* 6. Garantia */}
       <section className="bg-cream px-5 py-20">
         <div className="mx-auto max-w-3xl rounded-3xl border-4 border-gold bg-card p-8 shadow-[var(--shadow-warm)] md:p-12">
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold font-display text-2xl font-bold text-espresso">7</span>
             <h2 className="text-2xl font-bold text-espresso md:text-4xl">Garantia incondicional de 7 dias</h2>
           </div>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Você tem 7 dias para assistir às aulas. Se achar que o método não é para você, pede o reembolso e recebe 100% de volta, sem perguntas.</p>
-        </div>
-      </section>
-
-      {/* 12. FAQ */}
-      <FaqSection />
-
-      {/* 13. Fechamento */}
-      <section className="bg-espresso px-5 py-20 text-center text-cream">
-        <div className="mx-auto max-w-2xl">
-          <p className="font-display text-3xl font-bold leading-tight text-sun md:text-5xl">Na próxima sexta, alguém do seu bairro vai pedir pizza. A pergunta é se vai pedir para você.</p>
-          <a href={ctaHref} className="btn-cta mt-8 w-full sm:w-auto">Quero vender minhas primeiras 30 pizzas</a>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Entre no curso, assista às aulas e teste as receitas. Se em até 7 dias você achar que o Método Pizza e Renda não é para você, é só pedir o reembolso que devolvemos 100% do valor pago, sem perguntas e sem burocracia.
+          </p>
+           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Não garantimos retornos financeiros por depender de diversos fatores.</p>
         </div>
       </section>
 
@@ -296,7 +238,7 @@ function Index() {
         </div>
         <p className="mt-6">© Método Pizza e Renda</p>
         <p className="mt-2">Contato: <a className="font-semibold underline" href="mailto:pizzaerenda@gmail.com">pizzaerenda@gmail.com</a></p>
-        <p className="mt-2 text-xs">Os resultados dependem de cada pessoa. Não garantimos ganhos financeiros.</p>
+        <p className="mt-2 text-xs">Não garantimos o resultado, por depender de múltiplos fatores.</p>
       </footer>
     </main>
   );

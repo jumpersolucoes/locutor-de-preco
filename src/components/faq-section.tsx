@@ -3,15 +3,28 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { offer } from "@/config/offer";
 
-const questions: { question: string; answer: string; link?: { label: string; href: string } }[] = [
-  { question: "Nunca fiz pizza. Serve para mim?", answer: "Serve. As aulas começam do zero: utensílios, massa, insumos, recheio e forno." },
-  { question: "Preciso de forno de pizzaria?", answer: "Não. Dá para começar com o forno de casa." },
-  { question: "Quanto vou gastar para começar?", answer: "Com cerca de R$ 1.500,00 você já consegue começar, aproveitando o que tem em casa. A Lista de Utensílios e a Lista de Insumos mostram o que comprar, item por item." },
-  { question: "Preciso de MEI?", answer: "Para começar vendendo no bairro, não. Para crescer e vender em aplicativo, é o caminho recomendado.", link: { label: "Acessar o Portal do Empreendedor", href: "https://www.gov.br/mei" } },
-  { question: "Nunca fiz anúncio. Vou conseguir?", answer: "Vai. A aula de tráfego pago mostra a tela real do Facebook, clique por clique, para você repetir junto." },
-  { question: "Como eu calculo o preço da pizza?", answer: "Com a Planilha de Precificação: você coloca o custo de cada ingrediente e ela mostra o preço certo." },
-  { question: "O curso serve para fazer pizzas para a família e os amigos?", answer: "Sim. Você também pode usar o que aprender para preparar pizzas em casa para a família e os amigos. As aulas ensinam o preparo da massa, dos recheios e a montagem das pizzas." },
-  { question: "Preciso investir para anunciar no Facebook e no Instagram?", answer: "Sim, os anúncios pagos exigem um orçamento separado. A proposta do curso é ensinar você a começar com testes pequenos, usando R$ 15 como referência inicial, conforme as condições disponíveis na sua conta. O orçamento pode ser ajustado à sua realidade e aos resultados das campanhas." },
+const questions = [
+  {
+    question: "Preciso abrir um MEI para começar?",
+    answer: "Para cadastrar seu delivery na 99Food, você precisa de um CNPJ. No iFood, o cadastro com CPF está disponível em algumas regiões, conforme as condições da plataforma. O MEI pode ser uma opção de formalização para quem atende aos requisitos. A abertura é gratuita e feita pela internet, no Portal do Empreendedor. Se decidir encerrar, a baixa também pode ser solicitada online, com a regularização das obrigações e declarações devidas.",
+    link: { label: "Acessar o Portal do Empreendedor", href: "https://www.gov.br/mei" },
+  },
+  {
+    question: "Preciso comprar um forno especial?",
+    answer: "Você pode começar usando o forno do seu fogão. Para ganhar produtividade e ter mais controle sobre o preparo, recomendamos considerar um forno paulistano ou similar, adequado para pizzas. Você pode pesquisar opções usadas na OLX e no Facebook Marketplace, comparando preços e condições de conservação.",
+  },
+  {
+    question: "Vou precisar de um investimento inicial?",
+    answer: "Sim. Nossa estimativa para uma operação inicial enxuta é de aproximadamente R$ 3 mil, aproveitando a estrutura que você já tem em casa. O valor depende dos utensílios disponíveis, dos preços na sua região e da quantidade que pretende produzir.",
+  },
+  {
+    question: "O curso serve para fazer pizzas para a família e os amigos?",
+    answer: "Sim! Você também pode usar o que aprender para preparar pizzas em casa para a família e os amigos. As aulas ensinam o preparo da massa, dos recheios e a montagem das pizzas.",
+  },
+  {
+    question: "Preciso investir para anunciar no Facebook e no Instagram?",
+    answer: "Sim, os anúncios pagos exigem um orçamento separado. A proposta do curso é ensinar você a começar com testes pequenos, usando R$ 15 como referência inicial, conforme as condições disponíveis na sua conta. O orçamento pode ser ajustado à sua realidade e aos resultados das campanhas.",
+  },
 ];
 
 export function FaqSection() {
@@ -20,8 +33,9 @@ export function FaqSection() {
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center gap-3 md:gap-4">
           <MessageCircleQuestion aria-hidden="true" className="h-10 w-10 shrink-0 text-gold md:h-12 md:w-12" />
-          <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">Perguntas frequentes</h2>
+          <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">Ainda tem dúvidas?</h2>
         </div>
+        <p className="mt-4 text-lg text-muted-foreground">Veja as respostas para quem quer começar a fazer pizzas em casa.</p>
         <Accordion type="single" collapsible className="mt-8 border-t border-gold/40">
           {questions.map(({ question, answer, link }, index) => (
             <AccordionItem key={question} value={`faq-${index}`} className="border-gold/40">
@@ -45,7 +59,7 @@ export function FaqSection() {
         </Accordion>
         <div className="mt-10 text-center">
           <Button asChild className="btn-cta h-auto w-full whitespace-normal sm:w-auto">
-            <a href={offer.checkoutUrl || "#metodo"}>Quero começar agora</a>
+            <a href={offer.checkoutUrl || "#grade"}>Quero começar meu delivery de pizza</a>
           </Button>
         </div>
       </div>

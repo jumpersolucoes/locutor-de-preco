@@ -11,3 +11,4 @@
 - [x] Put the 1:50 presentation video back as the third video, in the middle of the page.
 - [x] Wire the Kiwify checkout link (https://pay.kiwify.com.br/Fjaph5N) into the enrollment buttons.
 - [x] Return the page to the version from before the renda-extra repositioning.
+- [x] Undo all of today's page changes and restore the 19/11 version.
