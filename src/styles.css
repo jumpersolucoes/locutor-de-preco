@@ -67,6 +67,8 @@
   --color-sun: var(--sun);
   --color-espresso: var(--espresso);
   --color-cream: var(--cream);
+  --color-facebook: var(--facebook);
+  --color-facebook-soft: var(--facebook-soft);
   --font-display: "Fredoka", sans-serif;
   --font-sans: "Nunito Sans", sans-serif;
   --color-sidebar: var(--sidebar);
@@ -86,6 +88,8 @@
   --tomato: oklch(0.53 0.21 27);
   --sun: oklch(0.83 0.17 80);
   --cream: oklch(0.98 0.025 85);
+  --facebook: #1877f2;
+  --facebook-soft: #e7f0ff;
   --background: var(--cream);
   --foreground: var(--espresso);
   --card: oklch(1 0 0);

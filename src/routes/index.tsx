@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/logo.png.asset.json";
 import heroVideo from "@/assets/video-hero.mp4.asset.json";
@@ -46,6 +46,103 @@ const steps = [
   ["Crie o anúncio", "com fotos, vídeos e uma oferta clara."],
   ["Escolha a região", "que seu delivery consegue atender."],
   ["Acompanhe os resultados", "para decidir o que ajustar e onde investir."],
+];
+
+function Janela({ url, children }: { url: string; children: ReactNode }) {
+  return (
+    <div className="mt-4 overflow-hidden rounded-xl border border-gold/30 bg-card text-espresso shadow-[var(--shadow-warm)]">
+      <div className="flex items-center gap-1.5 border-b border-border bg-muted px-3 py-2">
+        <span className="h-2 w-2 rounded-full bg-tomato" />
+        <span className="h-2 w-2 rounded-full bg-gold" />
+        <span className="h-2 w-2 rounded-full bg-gold/50" />
+        <span className="ml-2 truncate rounded-full bg-background px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">{url}</span>
+      </div>
+      <div className="p-3">{children}</div>
+    </div>
+  );
+}
+
+const fbTelas = [
+  {
+    titulo: "Abra o Gerenciador de Anúncios",
+    texto: "Você entra no Gerenciador de Anúncios do Facebook e clica no botão Criar.",
+    url: "facebook.com/ads/manager",
+    tela: (
+      <Janela url="facebook.com/ads/manager">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-bold">Gerenciador de Anúncios</p>
+          <span className="rounded-md bg-facebook px-3 py-1 text-xs font-bold text-cream ring-2 ring-gold">+ Criar</span>
+        </div>
+        <div className="mt-3 space-y-1.5">
+          <div className="h-2 w-full rounded bg-muted" />
+          <div className="h-2 w-4/5 rounded bg-muted" />
+          <div className="h-2 w-3/5 rounded bg-muted" />
+        </div>
+      </Janela>
+    ),
+  },
+  {
+    titulo: "Escolha o objetivo do anúncio",
+    texto: "Você seleciona o objetivo de receber mensagens de quem quer pedir pizza.",
+    url: "facebook.com/ads/manager/objetivo",
+    tela: (
+      <Janela url="facebook.com/ads/manager/objetivo">
+        <p className="text-xs font-bold">Escolha um objetivo</p>
+        <div className="mt-2 space-y-1.5">
+          <div className="flex items-center gap-2 rounded-lg border border-border px-2 py-1.5 text-[11px]">
+            <span className="h-3 w-3 shrink-0 rounded-full border-2 border-muted-foreground/40" /> Reconhecimento
+          </div>
+          <div className="flex items-center gap-2 rounded-lg border border-border px-2 py-1.5 text-[11px]">
+            <span className="h-3 w-3 shrink-0 rounded-full border-2 border-muted-foreground/40" /> Tráfego
+          </div>
+          <div className="flex items-center gap-2 rounded-lg border-2 border-facebook bg-facebook-soft px-2 py-1.5 text-[11px] font-bold">
+            <span className="grid h-3 w-3 shrink-0 place-items-center rounded-full bg-facebook"><span className="h-1 w-1 rounded-full bg-cream" /></span> Mensagens
+          </div>
+        </div>
+      </Janela>
+    ),
+  },
+  {
+    titulo: "Defina a região e o orçamento",
+    texto: "Você escolhe as pessoas que moram perto de você e um orçamento de teste.",
+    url: "facebook.com/ads/manager/publico",
+    tela: (
+      <Janela url="facebook.com/ads/manager/publico">
+        <div className="space-y-2">
+          <div className="rounded-lg border border-border p-2">
+            <p className="text-[10px] font-bold uppercase text-muted-foreground">Público</p>
+            <p className="mt-0.5 text-[11px] font-semibold">Pessoas que moram perto de você · raio de 5 km</p>
+          </div>
+          <div className="rounded-lg border border-border p-2">
+            <p className="text-[10px] font-bold uppercase text-muted-foreground">Orçamento</p>
+            <p className="mt-0.5 text-[11px] font-semibold">R$ 20 por dia</p>
+          </div>
+          <span className="inline-block rounded-md bg-facebook px-3 py-1 text-[11px] font-bold text-cream ring-2 ring-gold">Próximo</span>
+        </div>
+      </Janela>
+    ),
+  },
+  {
+    titulo: "Publique e acompanhe os pedidos",
+    texto: "Você publica o anúncio e vê quantas conversas e pedidos ele gerou.",
+    url: "facebook.com/ads/manager/resultados",
+    tela: (
+      <Janela url="facebook.com/ads/manager/resultados">
+        <div className="rounded-lg border border-border p-2">
+          <p className="text-[11px] font-bold">Sua pizzaria · anúncio</p>
+          <div className="mt-1 grid h-10 place-items-center rounded bg-muted text-[10px] text-muted-foreground">foto da pizza</div>
+          <p className="mt-1 text-[10px]">Pizza grande a R$ 35 com entrega no bairro</p>
+          <span className="mt-1 inline-block rounded-md bg-facebook px-2 py-0.5 text-[10px] font-bold text-cream">Enviar mensagem</span>
+        </div>
+        <div className="mt-2 flex items-center justify-between rounded-lg bg-facebook-soft px-2 py-1.5 text-[10px] font-bold">
+          <span>Investimento R$ 20</span>
+          <span>Conversas 12</span>
+          <span>Pedidos 5</span>
+        </div>
+        <span className="mt-2 inline-block rounded-md bg-facebook px-3 py-1 text-[11px] font-bold text-cream ring-2 ring-gold">Publicar</span>
+      </Janela>
+    ),
+  },
 ];
 
 const methodSteps = [
@@ -188,6 +285,22 @@ function Index() {
             <img src={phoneAd} alt="Ilustração de anúncio de pizza no celular" width={1024} height={1024} loading="lazy" className="w-full rounded-3xl" />
             <span className="pointer-events-none absolute bottom-3 right-4 text-[10px] font-medium tracking-wide text-cream/35">Imagens ilustrativas</span>
           </div>
+        </div>
+        <div className="mx-auto mt-16 max-w-6xl">
+          <h3 className="font-display text-2xl font-bold text-sun md:text-3xl">A tela real do Facebook, clique por clique</h3>
+          <p className="mt-3 max-w-2xl text-lg opacity-90">Você acompanha cada clique junto com a aula, bem de perto. É muito fácil de acompanhar.</p>
+          <ol className="mt-8 grid gap-6 sm:grid-cols-2">
+            {fbTelas.map((t, i) => (
+              <li key={t.titulo} className="rounded-3xl border border-gold/40 bg-espresso/60 p-5">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold font-display text-lg font-bold text-espresso">{i + 1}</span>
+                  <p className="font-display text-lg font-bold text-sun">{t.titulo}</p>
+                </div>
+                <p className="mt-2 text-sm opacity-90">{t.texto}</p>
+                {t.tela}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

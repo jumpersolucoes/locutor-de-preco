@@ -17,3 +17,4 @@
 - [x] Keep only the final enrollment button and display the confirmed 12x de R$ 19,99 offer; verify price, checkout and mobile/desktop.
 - [x] Remove the old R$ 999,99 reference price from the page and offer configuration.
 - [x] Strengthen the color of small/secondary text for readability.
+- [x] Add the "Nosso diferencial" click-by-click Facebook screen walkthrough with four numbered steps.
