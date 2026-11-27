@@ -59,7 +59,7 @@ const methodSteps = [
 ];
 
 const internalDialogue = [
-  "O salário já está apertado. Será que consigo começar sem fazer uma dívida?",
+  "O salário já está apertado. Será que terei retorno rápido?",
   "Saio do trabalho cansado. Onde vou encontrar tempo para aprender e produzir?",
   "E se a pizza ficar boa, mas ninguém descobrir que eu estou vendendo?",
 ];
