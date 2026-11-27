@@ -10,6 +10,7 @@ const questions: { question: string; answer: string; link?: { label: string; hre
   { question: "Preciso de MEI?", answer: "Para começar vendendo no bairro, não. Para crescer e vender em aplicativo, é o caminho recomendado.", link: { label: "Acessar o Portal do Empreendedor", href: "https://www.gov.br/mei" } },
   { question: "Nunca fiz anúncio. Vou conseguir?", answer: "Vai. A aula de tráfego pago mostra a tela real do Facebook, clique por clique, para você repetir junto." },
   { question: "Como eu calculo o preço da pizza?", answer: "Com a Planilha de Precificação: você coloca o custo de cada ingrediente e ela mostra o preço certo." },
+  { question: "O curso serve para fazer pizzas para a família e os amigos?", answer: "Sim. Você também pode usar o que aprender para preparar pizzas em casa para a família e os amigos. As aulas ensinam o preparo da massa, dos recheios e a montagem das pizzas." },
   { question: "Preciso investir para anunciar no Facebook e no Instagram?", answer: "Sim, os anúncios pagos exigem um orçamento separado. A proposta do curso é ensinar você a começar com testes pequenos, usando R$ 15 como referência inicial, conforme as condições disponíveis na sua conta. O orçamento pode ser ajustado à sua realidade e aos resultados das campanhas." },
 ];
 
