@@ -13,7 +13,7 @@ const questions = [
   },
   {
     question: "Vou precisar de um investimento inicial?",
-    answer: "Sim. Nossa estimativa para uma operação inicial enxuta é de aproximadamente R$ 3 mil, aproveitando a estrutura que você já tem em casa. O valor depende dos utensílios disponíveis, dos preços na sua região e da quantidade que pretende produzir.",
+    answer: "Sim. Nossa estimativa para uma operação inicial enxuta é de aproximadamente R$ 1.500, aproveitando a estrutura que você já tem em casa. O valor depende dos utensílios disponíveis, dos preços na sua região e da quantidade que pretende produzir.",
   },
   {
     question: "O curso serve para fazer pizzas para a família e os amigos?",

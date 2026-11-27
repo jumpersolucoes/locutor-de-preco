@@ -17,4 +17,14 @@ describe("FAQ interactions", () => {
     fireEvent.click(second);
     expect(second).toHaveAttribute("aria-expanded", "false");
   });
+
+  // O usuário definiu a estimativa de investimento inicial em R$ 1.500.
+  it("mostra a estimativa de investimento inicial como R$ 1.500", () => {
+    render(<FaqSection />);
+    const trigger = screen.getByRole("button", { name: /Vou precisar de um investimento inicial/ });
+    fireEvent.click(trigger);
+    const answer = screen.getByText(/operação inicial enxuta/);
+    expect(answer.textContent).toContain("R$ 1.500");
+    expect(answer.textContent).not.toContain("R$ 3 mil");
+  });
 });
