@@ -160,10 +160,7 @@ function Index() {
       <section className="bg-espresso px-5 py-20 text-cream">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
           <div className="space-y-4 text-lg">
-            <p className="font-display text-2xl font-bold text-sun md:text-3xl">O Gil era CLT. Todo mês pagava uma conta e atrasava outra.</p>
-            <p className="opacity-90">Ele começou a fazer pizza na cozinha de casa para vender no fim de semana. Primeiro para os vizinhos, depois para o bairro todo.</p>
-            <p className="font-bold text-sun">Isso foi há 10 anos. Hoje são 4 lojas físicas.</p>
-            <p className="opacity-90">O Método Pizza e Renda é esse começo organizado em passos, para você não precisar descobrir tudo errando.</p>
+            <p className="font-display text-2xl font-bold text-sun md:text-3xl">O Método Pizza e Renda é organizado em passos, para você ir do zero ao primeiro pedido.</p>
           </div>
           <video controls playsInline preload="metadata" poster={meioPoster.url} width={1280} height={720} aria-label="Vídeo do Método Pizza e Renda" className="w-full rounded-3xl border-4 border-gold object-cover shadow-[var(--shadow-warm)]">
             <source src={meioVideo.url} type="video/mp4" />
