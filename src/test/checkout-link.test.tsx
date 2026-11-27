@@ -17,13 +17,13 @@ describe("Link de matrícula", () => {
 
   it("aponta o botão final de matrícula para a página de pagamento", () => {
     render(<Page />);
-    const cta = screen.getAllByText("Quero entrar no Método Pizza e Renda")[0];
+    const cta = screen.getAllByText("Quero começar agora")[0];
     expect(cta?.getAttribute("href")).toBe(CHECKOUT);
   });
 
   it("aponta o botão do topo para a página de pagamento", () => {
     render(<Page />);
-    const top = screen.getAllByText("Quero começar meu delivery")[0];
+    const top = screen.getAllByText("Quero vender minhas primeiras pizzas")[0];
     expect(top?.getAttribute("href")).toBe(CHECKOUT);
   });
 });
