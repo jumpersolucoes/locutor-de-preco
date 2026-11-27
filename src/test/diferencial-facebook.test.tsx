@@ -6,17 +6,19 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// O usuário pediu um quadro "Nosso diferencial" mostrando a tela real do Facebook clique por clique.
-describe("Nosso diferencial: tela do Facebook clique por clique", () => {
-  it("mostra o título do passo a passo do Facebook", () => {
+// O usuário pediu para manter só o título e a frase do passo a passo, sem os cartões.
+describe("Nosso diferencial: só o aviso do clique por clique", () => {
+  it("mantém o título e a frase do passo a passo do Facebook", () => {
     render(<Page />);
     expect(screen.getByText("A tela real do Facebook, clique por clique")).toBeTruthy();
     expect(screen.getByText("Você acompanha cada clique junto com a aula, bem de perto. É muito fácil de acompanhar.")).toBeTruthy();
   });
 
-  it("mostra os 4 cliques na ordem", () => {
+  it("não mostra mais os cartões de passo a passo", () => {
     render(<Page />);
-    const titulos = screen.getAllByText(/Abra o Gerenciador de Anúncios|Escolha o objetivo do anúncio|Defina a região e o orçamento|Publique e acompanhe os pedidos/);
-    expect(titulos).toHaveLength(4);
+    expect(screen.queryByText("Abra o Gerenciador de Anúncios")).toBeNull();
+    expect(screen.queryByText("Escolha o objetivo do anúncio")).toBeNull();
+    expect(screen.queryByText("Defina a região e o orçamento")).toBeNull();
+    expect(screen.queryByText("Publique e acompanhe os pedidos")).toBeNull();
   });
 });
