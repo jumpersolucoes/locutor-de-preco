@@ -83,6 +83,13 @@ const objections = [
   },
 ];
 
+const founderFacts = [
+  "Ex-CLT",
+  "10 anos de pizzaria",
+  "4 lojas abertas",
+  "Atendimento no WhatsApp",
+];
+
 const includedItems = [
   "Aulas de utensílios, primeira compra, massa, insumos, recheio e forno",
   "Cardápio com 18 sabores",
@@ -283,6 +290,33 @@ function Index() {
           <div className="mt-12 border-t-2 border-gold pt-8">
             <h3 className="text-2xl font-bold md:text-3xl">Acompanhamento pelo WhatsApp</h3>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Além das aulas, você pode tirar dúvidas com um pizzaiolo e um gestor de tráfego profissional pelo WhatsApp: apoio para o preparo das pizzas e para a divulgação do seu delivery.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Quem ensina */}
+      <section aria-labelledby="fundador-title" className="px-5 py-20">
+        <div className="mx-auto max-w-4xl rounded-panel border border-gold/40 bg-card p-8 shadow-[var(--shadow-subtle)] md:p-12">
+          <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Quem ensina</p>
+          <h2 id="fundador-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Gil, fundador do Método Pizza e Renda</h2>
+          <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>Trabalhei com carteira assinada e conheço a rotina de quem sai do expediente e ainda precisa pensar em uma forma de aumentar a renda em casa.</p>
+            <p>São 10 anos de pizzaria e quatro lojas abertas. Aprendi na prática o que dá trabalho no preparo, no cálculo dos custos e na divulgação, e é isso que organizo nas aulas.</p>
+            <p>Durante o curso, eu e a equipe respondemos suas dúvidas no WhatsApp, do preparo da massa ao anúncio no Facebook.</p>
+          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {founderFacts.map((fact) => (
+              <li key={fact} className="flex items-center gap-3 rounded-panel border border-border bg-cream px-4 py-3">
+                <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-tomato" />
+                <span className="font-semibold">{fact}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 grid aspect-video place-items-center rounded-panel border-2 border-dashed border-gold/60 bg-cream p-6 text-center">
+            <div>
+              <p className="font-display text-xl font-bold text-espresso">Vídeo do fundador</p>
+              <p className="mt-2 text-sm text-muted-foreground">Espaço reservado. O vídeo entra aqui quando estiver pronto.</p>
+            </div>
           </div>
         </div>
       </section>

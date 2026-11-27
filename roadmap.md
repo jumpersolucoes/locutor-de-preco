@@ -27,3 +27,5 @@
 - [x] Make the page cards more discreet with lighter borders, subtler shadows and smaller corner radii; verify desktop/mobile.
 - [x] Rewrite the module descriptions as curiosity-building questions grounded in the actual course contents; verify desktop/mobile.
 - [x] Add the internal-dialogue section, four purchase objections and the value stack before the confirmed price; verify desktop/mobile.
+- [x] Add the founder section (Gil) with the confirmed facts and a reserved space for his video; verify desktop/mobile.
+- [ ] Drop the founder's own video into the reserved space when he sends the file.
