@@ -23,3 +23,6 @@
 - [x] Reduce the initial investment estimate in the FAQ to R$ 1,500.
 - [x] Connect the opening to the solution, soften the neighbor claim, and move the guarantee before enrollment; verify desktop/mobile.
 - [x] Inspect the uploaded page-creation skill and explain whether it is the skill previously referenced.
+- [x] Shorten the pain explanation and include first-week pizza preparation and a 20-pizza sales goal in the concrete steps; verify desktop/mobile.
+- [x] Make the page cards more discreet with lighter borders, subtler shadows and smaller corner radii; verify desktop/mobile.
+- [x] Rewrite the module descriptions as curiosity-building questions grounded in the actual course contents; verify desktop/mobile.

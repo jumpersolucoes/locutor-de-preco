@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Offer price and checkout URL live in src/config/offer.ts; empty values hide the price and disable enrollment so unconfirmed offers never show.
 - Keep FAQs in a dedicated section using the shared Radix accordion for consistent keyboard behavior; enrollment belongs only in the final offer section and uses the shared offer configuration.
+- Keep numeric learning milestones in src/config/learning-plan.ts and test them separately from page copy so practice milestones and sales goals stay consistent.
