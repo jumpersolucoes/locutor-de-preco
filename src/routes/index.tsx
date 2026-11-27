@@ -222,7 +222,7 @@ function Index() {
             <span className="inline-block rounded-full bg-tomato px-4 py-1 text-sm font-bold uppercase tracking-wide">Nosso diferencial</span>
             <h2 className="mt-4 text-3xl font-bold leading-tight text-sun md:text-5xl">Aprende a colocar sua pizza na frente de quem mora perto de você</h2>
             <p className="mt-5 text-lg opacity-90">
-              No Método Pizza e Renda, você aprende a criar anúncios pagos no Instagram e no Facebook para divulgar seu cardápio na sua região. Veja como produzir fotos e vídeos que abrem o apetite, definir um orçamento de teste e acompanhar quais anúncios geram conversas e pedidos.
+              No Método Pizza e Renda, você aprende a criar anúncios pagos no Instagram e no Facebook para divulgar seu cardápio na sua região. Você vai ter a ferramenta de divulgação mais eficaz e que mais converte publicidade em vendas a seu favor.
             </p>
             <ol className="mt-8 space-y-4">
               {steps.map(([t, d], i) => (
