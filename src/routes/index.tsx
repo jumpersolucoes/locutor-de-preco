@@ -116,7 +116,7 @@ function Index() {
       <section className="px-5 pb-16 pt-8 md:pb-20 md:pt-10">
         <div className="mx-auto max-w-3xl">
           <div className="font-display text-2xl font-bold leading-relaxed text-gold md:text-3xl">
-            <p>Depender só do salário deixa os sonhos para depois e até a aposentadoria vira uma preocupação.</p>
+            <p>Depender só do salário deixa os sonhos para depois e até a aposentadoria vira uma preocupação: será que vai ser suficiente para pagar as contas?</p>
           </div>
           <h2 className="mt-10 text-3xl font-bold leading-tight md:text-4xl">Para você que não quer abandonar seu emprego, mas quer ter mais opções ou criar seu próprio negócio começando com pouco dinheiro.</h2>
           <div className="mt-6 space-y-6 text-lg leading-relaxed text-muted-foreground">
