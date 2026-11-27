@@ -21,9 +21,4 @@ describe("Link de matrícula", () => {
     expect(cta?.getAttribute("href")).toBe(CHECKOUT);
   });
 
-  it("aponta o botão do topo para a página de pagamento", () => {
-    render(<Page />);
-    const top = screen.getAllByText("Quero começar meu delivery")[0];
-    expect(top?.getAttribute("href")).toBe(CHECKOUT);
-  });
 });

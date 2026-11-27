@@ -12,6 +12,7 @@ const phoneAd = phoneAdAsset.url;
 import jumperLogo from "@/assets/jumper-novo.png.asset.json";
 import { offer } from "@/config/offer";
 import { FaqSection } from "@/components/faq-section";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,6 +48,14 @@ const steps = [
   ["Acompanhe os resultados", "para decidir o que ajustar e onde investir."],
 ];
 
+const methodSteps = [
+  ["Organizar a cozinha", "Escolha os utensílios essenciais e planeje a primeira compra."],
+  ["Preparar as pizzas", "Aprenda a preparar a massa, os recheios e a assar suas pizzas."],
+  ["Calcular custos e preços", "Considere ingredientes, embalagens e taxas para definir o preço de venda."],
+  ["Montar o cardápio", "Organize os sabores e prepare sua loja nas plataformas de delivery."],
+  ["Divulgar no bairro", "Aprenda a criar anúncios para pessoas da região que você atende."],
+];
+
 function Index() {
   const hasCheckout = Boolean(offer.checkoutUrl);
   const heroRef = useRef<HTMLVideoElement>(null);
@@ -75,13 +84,14 @@ function Index() {
           <p className="mt-5 text-lg text-muted-foreground">
             O mercado pesa mais no bolso. As contas consomem o salário. E aquela viagem, a reforma da casa ou uma reserva para o futuro vão ficando para depois.
           </p>
-          <a href={hasCheckout ? offer.checkoutUrl : "#grade"} className="btn-cta mt-8 w-full sm:w-auto">Quero começar meu delivery</a>
         </div>
         <div>
+          <h2 className="mb-3 text-xl font-bold">Conheça o Método Pizza e Renda</h2>
           <video controls playsInline preload="metadata" poster={chamadaPoster.url} width={1280} height={720} aria-label="Apresentação do Método Pizza e Renda" className="w-full rounded-3xl border-4 border-gold object-cover shadow-[var(--shadow-warm)]">
             <source src={chamadaVideo.url} type="video/mp4" />
           </video>
-          <div className="relative mt-5">
+          <h2 className="mb-3 mt-5 text-xl font-bold">Preparo da pizza</h2>
+          <div className="relative">
             <video ref={heroRef} autoPlay muted loop playsInline controls preload="metadata" poster={heroPoster.url} width={1280} height={720} aria-label="Pizza artesanal sendo preparada numa cozinha de casa" className="w-full rounded-3xl border-4 border-gold object-cover shadow-[var(--shadow-warm)]">
               <source src={heroVideo.url} type="video/mp4" />
             </video>
@@ -184,6 +194,7 @@ function Index() {
       {/* Vídeo do meio */}
       <section className="px-5 pt-20">
         <div className="mx-auto max-w-3xl">
+          <h2 className="mb-5 text-3xl font-bold md:text-4xl">Entenda a proposta do curso</h2>
           <video controls playsInline preload="metadata" poster={meioPoster.url} width={1280} height={720} aria-label="Vídeo do Método Pizza e Renda" className="w-full rounded-3xl border-4 border-gold object-cover shadow-[var(--shadow-warm)]">
             <source src={meioVideo.url} type="video/mp4" />
           </video>
@@ -194,6 +205,16 @@ function Index() {
       <section id="grade" className="scroll-mt-4 px-5 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold md:text-4xl">Da primeira compra aos primeiros pedidos</h2>
+          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {methodSteps.map(([title, description], i) => (
+              <li key={title} className="border-t-4 border-gold pt-4">
+                <span className="font-display text-3xl font-bold text-tomato">{i + 1}</span>
+                <h3 className="mt-2 text-xl font-bold">{title}</h3>
+                <p className="mt-2 text-muted-foreground">{description}</p>
+              </li>
+            ))}
+          </ol>
+          <h3 className="mt-12 text-2xl font-bold">O que você vai aprender em cada módulo</h3>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {modules.map(([t, d], i) => (
               <article key={t} className="rounded-3xl border-2 border-border bg-card p-6 shadow-[var(--shadow-warm)]">
@@ -202,6 +223,10 @@ function Index() {
                 <p className="mt-2 text-muted-foreground">{d}</p>
               </article>
             ))}
+          </div>
+          <div className="mt-12 border-t-2 border-gold pt-8">
+            <h3 className="text-2xl font-bold md:text-3xl">Acompanhamento pelo WhatsApp</h3>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Além das aulas, você pode tirar dúvidas com um pizzaiolo e um gestor de tráfego profissional pelo WhatsApp: apoio para o preparo das pizzas e para a divulgação do seu delivery.</p>
           </div>
         </div>
       </section>
@@ -215,13 +240,14 @@ function Index() {
           <p className="mt-5 text-lg opacity-90">Aprenda a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
           {offer.price && (
             <div className="mt-8 rounded-3xl border-4 border-gold bg-card p-7 shadow-[var(--shadow-warm)]">
-              <span className="inline-block rounded-full bg-tomato px-5 py-1.5 text-base font-bold uppercase tracking-wide text-cream">{offer.offerLabel}</span>
-              {offer.originalPrice && <p className="mt-5 font-display text-2xl font-bold text-muted-foreground line-through">{offer.originalPrice}</p>}
-              <p className="mt-1 font-display text-6xl font-bold leading-none text-espresso sm:text-7xl md:text-8xl">{offer.price}</p>
+              <p className="font-display text-4xl font-bold leading-tight text-espresso sm:text-5xl md:text-6xl">{offer.price}</p>
             </div>
           )}
+          <p className="mt-5 text-sm opacity-90">O valor é do curso. Ingredientes, utensílios, embalagens e anúncios têm custos separados.</p>
           {hasCheckout ? (
-            <a href={offer.checkoutUrl} className="btn-cta mt-8 w-full sm:w-auto">Quero entrar no Método Pizza e Renda</a>
+            <Button asChild className="btn-cta mt-8 h-auto w-full whitespace-normal sm:w-auto">
+              <a href={offer.checkoutUrl}>Quero entrar no Método Pizza e Renda</a>
+            </Button>
           ) : (
             <p className="mt-8 rounded-full border border-gold/50 px-6 py-4 font-display text-lg">Matrículas abrem em breve</p>
           )}

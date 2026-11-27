@@ -1,7 +1,5 @@
 import { MessageCircleQuestion, Minus, Plus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { offer } from "@/config/offer";
 
 const questions = [
   {
@@ -57,11 +55,6 @@ export function FaqSection() {
             </AccordionItem>
           ))}
         </Accordion>
-        <div className="mt-10 text-center">
-          <Button asChild className="btn-cta h-auto w-full whitespace-normal sm:w-auto">
-            <a href={offer.checkoutUrl || "#grade"}>Quero começar meu delivery de pizza</a>
-          </Button>
-        </div>
       </div>
     </section>
   );
