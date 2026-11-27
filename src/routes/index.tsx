@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Método Pizza e Renda: delivery de pizza na cozinha de casa" },
-      { name: "description", content: "Aprenda do zero a preparar pizzas, montar cardápio, precificar e divulgar seu delivery no bairro." },
+      { name: "description", content: "Aprende do zero a preparar pizzas, montar cardápio, precificar e divulgar seu delivery no bairro." },
       { property: "og:title", content: "Método Pizza e Renda" },
       { property: "og:description", content: "Comece seu delivery de pizza na cozinha de casa." },
       { property: "og:type", content: "website" },
@@ -220,7 +220,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
           <div>
             <span className="inline-block rounded-full bg-tomato px-4 py-1 text-sm font-bold uppercase tracking-wide">Nosso diferencial</span>
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-sun md:text-5xl">Aprenda a colocar sua pizza na frente de quem mora perto de você</h2>
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-sun md:text-5xl">Aprende a colocar sua pizza na frente de quem mora perto de você</h2>
             <p className="mt-5 text-lg opacity-90">
               No Método Pizza e Renda, você aprende a criar anúncios pagos no Instagram e no Facebook para divulgar seu cardápio na sua região. Veja como produzir fotos e vídeos que abrem o apetite, definir um orçamento de teste e acompanhar quais anúncios geram conversas e pedidos.
             </p>
@@ -335,7 +335,7 @@ function Index() {
           </ul>
           <div className="mx-auto mt-12 max-w-2xl">
             <h3 className="text-3xl font-bold text-sun md:text-4xl">Seu primeiro delivery pode começar na sua cozinha</h3>
-            <p className="mt-5 text-lg opacity-90">Aprenda a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
+            <p className="mt-5 text-lg opacity-90">Aprende a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
             {offer.price && (
               <div className="mt-8 rounded-panel border border-gold/40 bg-card p-7 shadow-[var(--shadow-subtle)]">
                 <p className="font-display text-4xl font-bold leading-tight text-espresso sm:text-5xl md:text-6xl">{offer.price}</p>
