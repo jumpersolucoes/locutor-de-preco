@@ -30,3 +30,4 @@
 - [x] Add the founder section (Gil) with the confirmed facts and a reserved space for his video; verify desktop/mobile.
 - [ ] Drop the founder's own video into the reserved space when he sends the file.
 - [x] Connect the page copy into a continuous story and remove repetitive course explanations; preserve media, confirmed facts and checkout.
+- [x] Note in the 7-day guarantee that the course is hosted on the Kiwify platform.
