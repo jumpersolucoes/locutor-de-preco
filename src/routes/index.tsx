@@ -255,7 +255,7 @@ function Index() {
       {/* Vídeo do meio */}
       <section className="px-5 pt-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="mb-5 text-3xl font-bold md:text-4xl">Veja como esse caminho funciona na prática</h2>
+          <h2 className="mb-5 text-3xl font-bold md:text-4xl">Veja como esse caminho funciona na prática com o Gil, fundador do método</h2>
           <video controls playsInline preload="metadata" poster={meioPoster.url} width={1280} height={720} aria-label="Vídeo do Método Pizza e Renda" className="w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
             <source src={meioVideo.url} type="video/mp4" />
           </video>
