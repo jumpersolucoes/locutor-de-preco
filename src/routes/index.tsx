@@ -114,7 +114,7 @@ function Index() {
         </div>
         <div>
           <h2 className="mb-3 text-xl font-bold">Conheça o Método Pizza e Renda</h2>
-          <video controls playsInline preload="metadata" poster={chamadaPoster.url} width={1280} height={720} aria-label="Apresentação do Método Pizza e Renda" className="w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
+          <video autoPlay muted playsInline controls preload="auto" poster={chamadaPoster.url} width={1280} height={720} aria-label="Apresentação do Método Pizza e Renda" className="w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
             <source src={chamadaVideo.url} type="video/mp4" />
           </video>
           <h2 className="mb-3 mt-5 text-xl font-bold">Preparo da pizza</h2>
