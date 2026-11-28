@@ -6,12 +6,20 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// The user asked for the pizza video at the top of the page to have sound.
-// Browsers block autoplay with sound, so the video starts muted and a button turns it on.
+// O usuário pediu o botão de som fora da página: o vídeo de preparo continua
+// no ar sem som e sem botão, e o controle do próprio player fica disponível.
 describe("Som do vídeo do topo", () => {
-  it("mostra um botão que liga o som do vídeo", () => {
+  it("não mostra mais o botão de som", () => {
     render(<Page />);
-    const botao = screen.getByRole("button", { name: /Ativar som do vídeo/i });
-    expect(botao).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByRole("button", { name: /som do vídeo/i })).toBeNull();
+    expect(screen.queryByText("Ativar som do vídeo")).toBeNull();
+    expect(screen.queryByText("Som ligado, tocar para silenciar")).toBeNull();
+  });
+
+  it("mantém o vídeo de preparo no ar sem som", () => {
+    render(<Page />);
+    const video = screen.getByLabelText("Pizza artesanal sendo preparada numa cozinha de casa") as HTMLVideoElement;
+    expect(video.muted).toBe(true);
+    expect(video.autoplay).toBe(true);
   });
 });
