@@ -29,3 +29,4 @@
 - [x] Add the internal-dialogue section, four purchase objections and the value stack before the confirmed price; verify desktop/mobile.
 - [x] Add the founder section (Gil) with the confirmed facts and a reserved space for his video; verify desktop/mobile.
 - [ ] Drop the founder's own video into the reserved space when he sends the file.
+- [x] Connect the page copy into a continuous story and remove repetitive course explanations; preserve media, confirmed facts and checkout.

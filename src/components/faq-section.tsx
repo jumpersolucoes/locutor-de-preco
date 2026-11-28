@@ -17,11 +17,11 @@ const questions = [
   },
   {
     question: "O curso serve para fazer pizzas para a família e os amigos?",
-    answer: "Sim! Você também pode usar o que aprender para preparar pizzas em casa para a família e os amigos. As aulas ensinam o preparo da massa, dos recheios e a montagem das pizzas.",
+    answer: "Sim. As receitas também podem ser usadas para preparar pizzas para a família e os amigos, mesmo que você não pretenda vender.",
   },
   {
     question: "Preciso investir para anunciar no Facebook e no Instagram?",
-    answer: "Sim, os anúncios pagos exigem um orçamento separado. A proposta do curso é ensinar você a começar com testes pequenos, usando R$ 15 como referência inicial, conforme as condições disponíveis na sua conta. O orçamento pode ser ajustado à sua realidade e aos resultados das campanhas.",
+    answer: "Sim, os anúncios pagos exigem um orçamento separado. Comece com testes pequenos, usando R$ 15 como referência inicial, conforme as condições disponíveis na sua conta. Ajuste o orçamento à sua realidade e aos resultados das campanhas.",
   },
 ];
 
@@ -33,7 +33,7 @@ export function FaqSection() {
           <MessageCircleQuestion aria-hidden="true" className="h-10 w-10 shrink-0 text-gold md:h-12 md:w-12" />
           <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">Ainda tem dúvidas?</h2>
         </div>
-        <p className="mt-4 text-lg text-muted-foreground">Veja as respostas para quem quer começar a fazer pizzas em casa.</p>
+        <p className="mt-4 text-lg text-muted-foreground">Antes de decidir, confira os detalhes sobre estrutura, investimento e divulgação.</p>
         <Accordion type="single" collapsible className="mt-8 border-t border-gold/40">
           {questions.map(({ question, answer, link }, index) => (
             <AccordionItem key={question} value={`faq-${index}`} className="border-gold/40">

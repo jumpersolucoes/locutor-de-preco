@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Método Pizza e Renda: delivery de pizza na cozinha de casa" },
-      { name: "description", content: "Aprende do zero a preparar pizzas, montar cardápio, precificar e divulgar seu delivery no bairro." },
+      { name: "description", content: "Uma opção de renda extra para quem trabalha com carteira assinada: comece um delivery de pizza em casa, com preparo, custos e divulgação organizados." },
       { property: "og:title", content: "Método Pizza e Renda" },
       { property: "og:description", content: "Comece seu delivery de pizza na cozinha de casa." },
       { property: "og:type", content: "website" },
@@ -36,12 +36,12 @@ const modules = [
   ["Preparar a massa", "O que acontece entre misturar os ingredientes e abrir a massa? Descubra o papel da sova, da fermentação e do porcionamento."],
   ["Processar insumos", "O que deixar preparado antes do pedido chegar? Veja como organizar molhos, queijos e recheios em porções."],
   ["Rechear e assar", "Como distribuir o recheio e reconhecer o ponto da massa antes de finalizar a pizza para entrega?"],
-  ["Montar um cardápio com 18 sabores", "Quais são os 18 sabores ensinados e como transformá-los no cardápio do seu delivery?"],
+  ["Montar um cardápio com 18 sabores", "Como combinar os 18 sabores em um cardápio que facilite a escolha de quem vai pedir?"],
   ["Planilha de precificação", "Seu preço cobre mais do que os ingredientes? Veja onde entram embalagem, taxas e a margem que você deseja."],
   ["Ficha técnica", "Quanto custa cada receita de verdade? Descubra o que registrar para acompanhar quantidades, rendimento e custo."],
   ["Criar sua loja no iFood e na 99Food", "O que preparar antes de publicar sua loja? Conheça o cadastro, o perfil e o cardápio, conforme a disponibilidade das plataformas na sua região."],
   ["Tráfego pago", "Como colocar seu cardápio na frente de quem mora perto? Veja como criar anúncios no Instagram e no Facebook para a sua região."],
-  ["Acompanhamento pelo WhatsApp", "Travou no preparo ou na divulgação? Saiba como tirar suas dúvidas com um pizzaiolo e um gestor de tráfego profissional pelo WhatsApp."],
+  ["Acompanhamento pelo WhatsApp", "Travou no preparo ou na divulgação? Conte com um pizzaiolo e um gestor de tráfego profissional para tirar suas dúvidas."],
 ];
 
 const steps = [
@@ -67,19 +67,19 @@ const internalDialogue = [
 const objections = [
   {
     question: "Meu trabalho toma quase todo o meu tempo. Como vou conseguir?",
-    answer: "A proposta foi pensada para quem não quer abandonar o emprego. Você pode organizar os horários de estudo e produção conforme sua rotina e começar em pequena escala, inclusive só nas noites de fim de semana.",
+    answer: "Reserve horários que caibam na sua rotina para assistir às aulas e praticar. Na produção, comece com uma quantidade de pedidos que consiga atender, inclusive só nas noites de fim de semana.",
   },
   {
     question: "Nunca fiz pizza. Vou conseguir acompanhar?",
-    answer: "O conteúdo começa pelos utensílios, pela primeira compra e pelo preparo da massa, e segue até a hora de rechear e assar. Se travar em alguma etapa, você pode tirar dúvidas com um pizzaiolo pelo WhatsApp.",
+    answer: "Não é preciso ter experiência. Comece pelo básico, pratique uma etapa de cada vez e tire suas dúvidas antes de avançar. Você não precisa acertar tudo na primeira tentativa.",
   },
   {
     question: "E se eu não tiver muito dinheiro para montar a operação?",
-    answer: "Você pode começar usando o forno do seu fogão e aproveitando a estrutura que já tem em casa. A estimativa para uma operação inicial enxuta é de aproximadamente R$ 1.500, mas esse valor varia conforme os utensílios disponíveis, os preços da sua região e a quantidade que pretende produzir.",
+    answer: "Antes de comprar, veja o que já tem na cozinha e planeje uma produção pequena. Priorize o necessário para os primeiros pedidos e deixe as melhorias para quando fizerem sentido no seu orçamento. Nas dúvidas abaixo, você encontra a estimativa de investimento e as orientações sobre o forno.",
   },
   {
     question: "Por que comprar se existem receitas grátis na internet?",
-    answer: "Uma receita avulsa mostra parte do preparo. O curso reúne massa, recheios, ficha técnica, precificação, cardápio, plataformas de delivery e anúncios, além do acompanhamento pelo WhatsApp, para você não precisar juntar cada etapa sozinho.",
+    answer: "Uma receita pode ajudar no preparo, mas não resolve sozinha quanto cobrar ou como chegar a quem vai comprar. Aqui, essas decisões fazem parte do mesmo caminho, com materiais de apoio e pessoas a quem recorrer quando surgir uma dúvida.",
   },
 ];
 
@@ -122,8 +122,9 @@ function Index() {
         <div>
           <img src={logo.url} alt="Método Pizza e Renda" width={140} height={140} className="mb-6 h-28 w-28 rounded-2xl bg-card object-contain p-1 shadow-[var(--shadow-subtle)] md:h-32 md:w-32" />
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
-            Você trabalha o mês inteiro. Mas seus sonhos parecem cada vez mais longe? Comece seu delivery de pizza em casa.
+            Você trabalha o mês inteiro, mas seus sonhos parecem cada vez mais longe?
           </h1>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Com o Método Pizza e Renda, seu delivery pode começar na cozinha de casa, mesmo do zero e sem abandonar seu emprego.</p>
         </div>
         <div>
           <h2 className="mb-3 text-xl font-bold">Conheça o Método Pizza e Renda</h2>
@@ -158,11 +159,11 @@ function Index() {
       <section className="px-5 pb-16 pt-8 md:pb-20 md:pt-10">
         <div className="mx-auto max-w-3xl">
           <div className="font-display text-2xl font-bold leading-relaxed text-gold md:text-3xl">
-            <p>Depender só do salário e até a aposentadoria vira uma preocupação: será que vai ser suficiente para pagar as contas?</p>
+            <p>As contas ficam mais caras, o salário aperta e até a aposentadoria vira uma preocupação: será que vai ser suficiente para pagar as contas?</p>
           </div>
-          <h2 className="mt-10 text-3xl font-bold leading-tight md:text-4xl">Para você que não quer abandonar seu emprego, mas quer ter mais opções ou criar seu próprio negócio começando com pouco dinheiro.</h2>
+          <h2 className="mt-10 text-3xl font-bold leading-tight md:text-4xl">Você quer mais opções, não precisa largar tudo para começar.</h2>
           <div className="mt-6 space-y-6 text-lg leading-relaxed text-muted-foreground">
-            <p>O Método Pizza e Renda ensina você a começar um delivery de pizza em casa: preparar as pizzas, calcular os preços, montar o cardápio e divulgar para pessoas da sua região.</p>
+            <p>Uma renda extra pode ser o primeiro passo para ter mais escolhas ou construir seu próprio negócio. A ideia é aproveitar a cozinha que você já tem e começar com uma operação pequena, compatível com sua rotina e seu orçamento. E por que escolher a pizza?</p>
           </div>
         </div>
       </section>
@@ -171,7 +172,7 @@ function Index() {
       <section className="bg-muted px-5 py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold md:text-4xl">Pizza é um mercado bilionário no Brasil</h2>
-          <p className="mt-4 font-display text-xl font-bold text-tomato md:text-2xl">Neste fim de semana, alguém no seu bairro vai pedir uma pizza. Pode ser a sua.</p>
+          <p className="mt-4 font-display text-xl font-bold text-tomato md:text-2xl">Neste fim de semana, alguém no seu bairro pode pedir uma pizza. Pode ser a sua.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="rounded-panel border border-border border-t-2 border-t-tomato bg-card p-7 shadow-[var(--shadow-subtle)]">
               <p className="font-display text-5xl font-bold text-tomato">R$ 11 bilhões</p>
@@ -197,11 +198,11 @@ function Index() {
             </div>
             <div className="rounded-panel border border-border border-t-2 border-t-tomato bg-card p-7 shadow-[var(--shadow-subtle)]">
               <p className="font-display text-5xl font-bold text-tomato">Bairro</p>
-              <p className="mt-3 text-lg">As <strong>pizzarias de bairro</strong> são as preferidas dos brasileiros. Vender para quem mora perto é exatamente o que o método ensina.</p>
+              <p className="mt-3 text-lg">As <strong>pizzarias de bairro</strong> são as preferidas dos brasileiros. Seu ponto de partida pode estar perto: nas pessoas que moram na sua região.</p>
               <p className="mt-4 text-sm font-semibold">Fonte: pesquisa do Instituto Foodservice Brasil</p>
             </div>
           </div>
-          <p className="mt-8 text-lg font-semibold">O Método Pizza e Renda ensina como começar em pequena escala e apresentar seu cardápio a quem pode comprar de você no seu bairro.</p>
+          <p className="mt-8 text-lg font-semibold">Esses números mostram o tamanho do mercado, mas começar é outra questão: como encaixar a produção na sua vida e chegar aos primeiros clientes?</p>
         </div>
       </section>
 
@@ -209,15 +210,15 @@ function Index() {
       <section aria-labelledby="dialogo-interno-title" className="px-5 py-20">
         <div className="mx-auto max-w-3xl">
           <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">O que passa pela sua cabeça</p>
-          <h2 id="dialogo-interno-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Depois do expediente, a dúvida aparece: dá para começar sem largar o emprego?</h2>
+          <h2 id="dialogo-interno-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">A oportunidade existe. Mas será que cabe na sua rotina?</h2>
           <ul className="mt-10 space-y-6">
             {internalDialogue.map((thought) => (
               <li key={thought} className="border-l-2 border-gold pl-5 font-display text-xl leading-relaxed text-espresso md:text-2xl">“{thought}”</li>
             ))}
           </ul>
           <div className="mt-10 border-t border-border pt-8">
-            <p className="text-lg leading-relaxed text-muted-foreground">Você pode começar em casa, em pequena escala, sem montar uma pizzaria. O curso reúne o preparo, os custos e a divulgação para você entender cada etapa antes de investir mais.</p>
-            <p className="mt-5 font-display text-2xl font-bold leading-relaxed text-tomato">Em vez de procurar uma receita aqui e uma dica de venda ali, você segue um único caminho para tirar o delivery do papel.</p>
+            <p className="text-lg leading-relaxed text-muted-foreground">Essas dúvidas fazem parte da decisão. Por isso, o começo precisa ser organizado: saber o que comprar, quanto produzir e quanto cobrar antes de aceitar os pedidos.</p>
+            <p className="mt-5 font-display text-2xl font-bold leading-relaxed text-tomato">E não basta a pizza ficar boa. Quem mora perto precisa descobrir que você está vendendo.</p>
           </div>
         </div>
       </section>
@@ -227,9 +228,9 @@ function Index() {
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
           <div>
             <span className="inline-block rounded-full bg-tomato px-4 py-1 text-sm font-bold uppercase tracking-wide">Nosso diferencial</span>
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-sun md:text-5xl">Aprende a colocar sua pizza na frente de quem mora perto de você</h2>
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-sun md:text-5xl">Seu cardápio na frente de quem mora perto</h2>
             <p className="mt-5 text-lg opacity-90">
-              No Método Pizza e Renda, você aprende a criar anúncios pagos no Instagram e no Facebook para divulgar seu cardápio na sua região. Você vai ter a ferramenta de divulgação mais eficaz e que mais converte publicidade em vendas a seu favor.
+              Os anúncios pagos no Instagram e no Facebook permitem divulgar seu cardápio na região que você atende. Assim, a divulgação trabalha a seu favor: apresenta sua pizza a possíveis clientes e pode ajudar a transformar o interesse em pedidos.
             </p>
             <ol className="mt-8 space-y-4">
               {steps.map(([t, d], i) => (
@@ -254,7 +255,7 @@ function Index() {
       {/* Vídeo do meio */}
       <section className="px-5 pt-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="mb-5 text-3xl font-bold md:text-4xl">Entenda a proposta do curso</h2>
+          <h2 className="mb-5 text-3xl font-bold md:text-4xl">Veja como esse caminho funciona na prática</h2>
           <video controls playsInline preload="metadata" poster={meioPoster.url} width={1280} height={720} aria-label="Vídeo do Método Pizza e Renda" className="w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
             <source src={meioVideo.url} type="video/mp4" />
           </video>
@@ -289,7 +290,7 @@ function Index() {
           </div>
           <div className="mt-12 border-t-2 border-gold pt-8">
             <h3 className="text-2xl font-bold md:text-3xl">Acompanhamento pelo WhatsApp</h3>
-            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Além das aulas, você pode tirar dúvidas com um pizzaiolo e um gestor de tráfego profissional pelo WhatsApp: apoio para o preparo das pizzas e para a divulgação do seu delivery.</p>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Na hora de colocar em prática, você não precisa ficar parado por uma dúvida. Um pizzaiolo e um gestor de tráfego profissional acompanham você pelo WhatsApp, tanto no preparo quanto na divulgação.</p>
           </div>
         </div>
       </section>
@@ -300,9 +301,8 @@ function Index() {
           <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Quem ensina</p>
           <h2 id="fundador-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Gil, fundador do Método Pizza e Renda</h2>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>Trabalhei com carteira assinada e conheço a rotina de quem sai do expediente e ainda precisa pensar em uma forma de aumentar a renda em casa.</p>
-            <p>São 10 anos de pizzaria e quatro lojas abertas. Aprendi na prática o que dá trabalho no preparo, no cálculo dos custos e na divulgação, e é isso que organizo nas aulas.</p>
-            <p>Durante o curso, eu e a equipe respondemos suas dúvidas no WhatsApp, do preparo da massa ao anúncio no Facebook.</p>
+            <p>Sou o Gil. Antes da pizzaria, trabalhei com carteira assinada. Conheço a rotina de terminar o expediente e ainda pensar em como aumentar a renda.</p>
+            <p>Minha experiência vem de 10 anos de pizzaria e quatro lojas abertas. Foi dessa prática que nasceu o Método Pizza e Renda: um caminho organizado para quem está dando os primeiros passos.</p>
           </div>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {founderFacts.map((fact) => (
@@ -325,7 +325,7 @@ function Index() {
       <section aria-labelledby="objecoes-title" className="bg-muted px-5 py-20">
         <div className="mx-auto max-w-3xl">
           <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Dúvidas antes de começar</p>
-          <h2 id="objecoes-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Quatro respostas para quem quer tirar o delivery do papel sem dar um passo maior que a estrutura de casa</h2>
+          <h2 id="objecoes-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Agora que você conhece o caminho, o que falta para começar?</h2>
           <div className="mt-10 divide-y divide-border border-y border-border">
             {objections.map(({ question, answer }, index) => (
               <article key={question} className="py-7">
@@ -357,7 +357,7 @@ function Index() {
       <section id="oferta" className="scroll-mt-4 bg-espresso px-5 py-20 text-center text-cream">
         <div className="mx-auto max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.15em] text-sun">Sua matrícula</p>
-          <h2 className="mt-4 text-3xl font-bold text-sun md:text-5xl">Recapitulando o que você recebe no Método Pizza e Renda</h2>
+          <h2 className="mt-4 text-3xl font-bold text-sun md:text-5xl">Tudo isso faz parte da sua matrícula</h2>
           <ul className="mt-10 border-y border-gold/25 text-left">
             {includedItems.map((item) => (
               <li key={item} className="flex items-start gap-3 border-b border-gold/25 py-5 last:border-b-0">
@@ -368,8 +368,8 @@ function Index() {
             ))}
           </ul>
           <div className="mx-auto mt-12 max-w-2xl">
-            <h3 className="text-3xl font-bold text-sun md:text-4xl">Seu primeiro delivery pode começar na sua cozinha</h3>
-            <p className="mt-5 text-lg opacity-90">Aprende a produzir, precificar, divulgar e vender suas pizzas com um passo a passo pensado para quem está começando.</p>
+            <h3 className="text-3xl font-bold text-sun md:text-4xl">Dê o primeiro passo no seu ritmo</h3>
+            <p className="mt-5 text-lg opacity-90">Se esse caminho faz sentido para você, sua matrícula é o próximo passo. Comece pela primeira aula, organize sua cozinha e avance uma etapa de cada vez.</p>
             {offer.price && (
               <div className="mt-8 rounded-panel border border-gold/40 bg-card p-7 shadow-[var(--shadow-subtle)]">
                 <p className="font-display text-4xl font-bold leading-tight text-espresso sm:text-5xl md:text-6xl">{offer.price}</p>
