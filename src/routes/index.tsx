@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import logo from "@/assets/logo.png.asset.json";
 import heroVideo from "@/assets/video-hero.mp4.asset.json";
 import heroPoster from "@/assets/video-hero-capa.jpg.asset.json";
@@ -100,6 +101,32 @@ const includedItems = [
 
 function Index() {
   const hasCheckout = Boolean(offer.checkoutUrl);
+  const topVideoRef = useRef<HTMLVideoElement>(null);
+
+  // O navegador só deixa o vídeo começar sozinho se ele entrar silencioso.
+  // No primeiro toque do visitante fora do player, o som entra ligado.
+  useEffect(() => {
+    const video = topVideoRef.current;
+    if (!video) return;
+    const events = ["pointerdown", "keydown", "wheel"] as const;
+    const unmute = (event: Event) => {
+      // Um clique no próprio player é o controle dele quem decide.
+      const target = event.target;
+      if (target instanceof Node && video.contains(target)) return;
+      video.muted = false;
+      try {
+        const playing = video.play();
+        if (playing && typeof playing.catch === "function") playing.catch(() => {});
+      } catch {
+        // Alguns ambientes não implementam play(); o som já foi ligado acima.
+      }
+      for (const name of events) window.removeEventListener(name, unmute);
+    };
+    for (const name of events) window.addEventListener(name, unmute, { passive: true });
+    return () => {
+      for (const name of events) window.removeEventListener(name, unmute);
+    };
+  }, []);
 
   return (
     <main className="overflow-x-hidden">
@@ -114,7 +141,7 @@ function Index() {
         </div>
         <div>
           <h2 className="mb-3 text-xl font-bold">Conheça o Método Pizza e Renda</h2>
-          <video autoPlay muted playsInline controls preload="auto" poster={chamadaPoster.url} width={1280} height={720} aria-label="Apresentação do Método Pizza e Renda" className="w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
+          <video ref={topVideoRef} autoPlay muted playsInline controls preload="auto" poster={chamadaPoster.url} width={1280} height={720} aria-label="Apresentação do Método Pizza e Renda" className="w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
             <source src={chamadaVideo.url} type="video/mp4" />
           </video>
           <h2 className="mb-3 mt-5 text-xl font-bold">Preparo da pizza</h2>
