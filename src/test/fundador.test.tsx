@@ -6,8 +6,8 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// O usuário pediu a seção do fundador, com os fatos confirmados e um espaço reservado
-// para o vídeo que ele ainda vai gravar.
+// O usuário pediu o texto do fundador logo abaixo do vídeo do fundador,
+// sem o quadro de espaço reservado para um vídeo que ele ainda vai gravar.
 describe("Seção do fundador", () => {
   it("mostra o fundador com os fatos confirmados", () => {
     render(<Page />);
@@ -17,9 +17,27 @@ describe("Seção do fundador", () => {
     }
   });
 
-  it("reserva o espaço do vídeo do fundador", () => {
+  it("explica como funciona logo abaixo do vídeo", () => {
+    const { container } = render(<Page />);
+    expect(screen.getByText("Como funciona")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Você entra na plataforma Kiwify, assiste às aulas no seu ritmo e avança uma etapa de cada vez: organizar a cozinha, fazer as primeiras pizzas, calcular custos e preços, montar o cardápio e buscar as primeiras vendas.",
+      ),
+    ).toBeTruthy();
+
+    const sections = Array.from(container.querySelectorAll("section"));
+    const videoSection = sections.find((s) => s.querySelector("video[aria-label='Vídeo do Método Pizza e Renda']"));
+    const founderSection = container.querySelector("section[aria-labelledby='fundador-title']");
+    expect(videoSection).toBeTruthy();
+    expect(founderSection).toBeTruthy();
+    expect(videoSection!.compareDocumentPosition(founderSection!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const nextSection = founderSection!.nextElementSibling;
+    expect(nextSection?.id).toBe("grade");
+  });
+
+  it("não mantém o quadro de espaço reservado para o vídeo", () => {
     render(<Page />);
-    expect(screen.getByText("Vídeo do fundador")).toBeTruthy();
-    expect(screen.getByText("Espaço reservado. O vídeo entra aqui quando estiver pronto.")).toBeTruthy();
+    expect(screen.queryByText("Espaço reservado. O vídeo entra aqui quando estiver pronto.")).toBeNull();
   });
 });

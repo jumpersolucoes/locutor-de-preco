@@ -262,6 +262,31 @@ function Index() {
         </div>
       </section>
 
+      {/* Quem ensina: texto logo abaixo do vídeo do fundador */}
+      <section aria-labelledby="fundador-title" className="px-5 pb-20 pt-10">
+        <div className="mx-auto max-w-4xl rounded-panel border border-gold/40 bg-card p-8 shadow-[var(--shadow-subtle)] md:p-12">
+          <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Quem ensina</p>
+          <h2 id="fundador-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Gil, fundador do Método Pizza e Renda</h2>
+          <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>Sou o Gil. Antes da pizzaria, trabalhei com carteira assinada. Conheço a rotina de terminar o expediente e ainda pensar em como aumentar a renda.</p>
+            <p>Minha experiência vem de 10 anos de pizzaria e quatro lojas abertas. Foi dessa prática que nasceu o Método Pizza e Renda: um caminho organizado para quem está dando os primeiros passos.</p>
+          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {founderFacts.map((fact) => (
+              <li key={fact} className="flex items-center gap-3 rounded-panel border border-border bg-cream px-4 py-3">
+                <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-tomato" />
+                <span className="font-semibold">{fact}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 border-t-2 border-gold pt-8">
+            <h3 className="text-2xl font-bold md:text-3xl">Como funciona</h3>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Você entra na plataforma Kiwify, assiste às aulas no seu ritmo e avança uma etapa de cada vez: organizar a cozinha, fazer as primeiras pizzas, calcular custos e preços, montar o cardápio e buscar as primeiras vendas.</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Sempre que surgir uma dúvida, você chama no WhatsApp e continua de onde parou.</p>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Grade */}
       <section id="grade" className="scroll-mt-4 px-5 py-20">
         <div className="mx-auto max-w-6xl">
@@ -291,32 +316,6 @@ function Index() {
           <div className="mt-12 border-t-2 border-gold pt-8">
             <h3 className="text-2xl font-bold md:text-3xl">Acompanhamento pelo WhatsApp</h3>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Na hora de colocar em prática, você não precisa ficar parado por uma dúvida. Um pizzaiolo e um gestor de tráfego profissional acompanham você pelo WhatsApp, tanto no preparo quanto na divulgação.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Quem ensina */}
-      <section aria-labelledby="fundador-title" className="px-5 py-20">
-        <div className="mx-auto max-w-4xl rounded-panel border border-gold/40 bg-card p-8 shadow-[var(--shadow-subtle)] md:p-12">
-          <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Quem ensina</p>
-          <h2 id="fundador-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Gil, fundador do Método Pizza e Renda</h2>
-          <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>Sou o Gil. Antes da pizzaria, trabalhei com carteira assinada. Conheço a rotina de terminar o expediente e ainda pensar em como aumentar a renda.</p>
-            <p>Minha experiência vem de 10 anos de pizzaria e quatro lojas abertas. Foi dessa prática que nasceu o Método Pizza e Renda: um caminho organizado para quem está dando os primeiros passos.</p>
-          </div>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {founderFacts.map((fact) => (
-              <li key={fact} className="flex items-center gap-3 rounded-panel border border-border bg-cream px-4 py-3">
-                <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-tomato" />
-                <span className="font-semibold">{fact}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 grid aspect-video place-items-center rounded-panel border-2 border-dashed border-gold/60 bg-cream p-6 text-center">
-            <div>
-              <p className="font-display text-xl font-bold text-espresso">Vídeo do fundador</p>
-              <p className="mt-2 text-sm text-muted-foreground">Espaço reservado. O vídeo entra aqui quando estiver pronto.</p>
-            </div>
           </div>
         </div>
       </section>

@@ -28,6 +28,6 @@
 - [x] Rewrite the module descriptions as curiosity-building questions grounded in the actual course contents; verify desktop/mobile.
 - [x] Add the internal-dialogue section, four purchase objections and the value stack before the confirmed price; verify desktop/mobile.
 - [x] Add the founder section (Gil) with the confirmed facts and a reserved space for his video; verify desktop/mobile.
-- [ ] Drop the founder's own video into the reserved space when he sends the file.
+- [x] Remove the reserved founder-video space and place the founder text directly below the founder video, with a "Como funciona" explanation.
 - [x] Connect the page copy into a continuous story and remove repetitive course explanations; preserve media, confirmed facts and checkout.
 - [x] Note in the 7-day guarantee that the course is hosted on the Kiwify platform.
