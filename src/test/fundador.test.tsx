@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 
 import { Route } from "@/routes/index";
+import fundadorVideo from "@/assets/fundador-historia.mp4.asset.json";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
@@ -39,5 +40,19 @@ describe("Seção do fundador", () => {
   it("não mantém o quadro de espaço reservado para o vídeo", () => {
     render(<Page />);
     expect(screen.queryByText("Espaço reservado. O vídeo entra aqui quando estiver pronto.")).toBeNull();
+  });
+
+  // O usuário enviou o vídeo da história do fundador para entrar nessa seção.
+  it("mostra o vídeo da história do fundador dentro da seção do fundador", () => {
+    const { container } = render(<Page />);
+    const founderSection = container.querySelector("section[aria-labelledby='fundador-title']");
+    expect(founderSection).toBeTruthy();
+    const video = founderSection!.querySelector("video[aria-label='Vídeo da história do fundador']");
+    expect(video).toBeTruthy();
+    expect(video!.getAttribute("controls")).not.toBeNull();
+    expect(video!.getAttribute("preload")).toBe("metadata");
+    const source = video!.querySelector("source");
+    expect(source?.getAttribute("src")).toBe(fundadorVideo.url);
+    expect(source?.getAttribute("type")).toBe("video/mp4");
   });
 });

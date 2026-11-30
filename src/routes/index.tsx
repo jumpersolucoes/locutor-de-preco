@@ -7,6 +7,8 @@ import chamadaVideo from "@/assets/chamada-topo.mp4.asset.json";
 import chamadaPoster from "@/assets/chamada-topo-capa.jpg.asset.json";
 import meioVideo from "@/assets/apresentacao.mp4.asset.json";
 import meioPoster from "@/assets/apresentacao-capa.jpg.asset.json";
+import fundadorVideo from "@/assets/fundador-historia.mp4.asset.json";
+import fundadorPoster from "@/assets/fundador-historia-capa.jpg.asset.json";
 import phoneAdAsset from "@/assets/diferencial.png.asset.json";
 const phoneAd = phoneAdAsset.url;
 import jumperLogo from "@/assets/jumper-novo.png.asset.json";
@@ -266,6 +268,9 @@ function Index() {
         <div className="mx-auto max-w-4xl rounded-panel border border-gold/40 bg-card p-8 shadow-[var(--shadow-subtle)] md:p-12">
           <p className="text-center text-sm font-bold uppercase tracking-[0.15em] text-tomato">Quem ensina</p>
           <h2 id="fundador-title" className="mt-4 text-center text-3xl font-bold leading-tight md:text-4xl">Gil, fundador do Método Pizza e Renda</h2>
+          <video controls playsInline preload="metadata" poster={fundadorPoster.url} width={1280} height={720} aria-label="Vídeo da história do fundador" className="mt-8 w-full rounded-panel border border-gold/40 object-cover shadow-[var(--shadow-subtle)]">
+            <source src={fundadorVideo.url} type="video/mp4" />
+          </video>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>Sou o Gil. Antes da pizzaria, trabalhei com carteira assinada. Conheço a rotina de terminar o expediente e ainda pensar em como aumentar a renda.</p>
             <p>Minha experiência vem de 10 anos de pizzaria e quatro lojas abertas. Foi dessa prática que nasceu o Método Pizza e Renda: um caminho organizado para quem está dando os primeiros passos.</p>
