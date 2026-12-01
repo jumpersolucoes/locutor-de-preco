@@ -1,0 +1,50 @@
+# A cada mudança no main, monta o site pronto e guarda no ramo `site`.
+# A Hostinger publica o ramo `site` em pizzaerenda.com.br sozinha.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-site
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - run: npm run build
+      - run: node scripts/montar-site.mjs
+      - name: Guardar no ramo site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$REPO" site > /dev/null; then
+            git clone --quiet --depth 1 --branch site "$REPO" publicado
+          else
+            git init --quiet -b site publicado
+            git -C publicado remote add origin "$REPO"
+          fi
+          rsync -a --delete --exclude .git site/ publicado/
+          cd publicado
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou no site."
+            exit 0
+          fi
+          git commit --quiet -m "Site de ${GITHUB_SHA::7}"
+          git push --quiet origin site
