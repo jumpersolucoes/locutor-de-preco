@@ -21,7 +21,18 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2318277005407652&ev=PageView&noscript=1"
 /></noscript>
-<!-- End Meta Pixel Code -->`;
+<!-- End Meta Pixel Code -->
+<script>
+// Clique no botão de compra (Kiwify) avisa o Pixel antes de sair da página.
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a[href*="pay.kiwify.com.br"]');
+  if (!link || !window.fbq) return;
+  fbq('track', 'InitiateCheckout');
+  if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || link.target === '_blank') return;
+  e.preventDefault();
+  setTimeout(function () { location.href = link.href; }, 300); // tempo para o evento sair
+});
+</script>`;
 
 rmSync(SAIDA, { recursive: true, force: true });
 cpSync(".output/public", SAIDA, { recursive: true });
