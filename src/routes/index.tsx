@@ -155,7 +155,7 @@ function Index() {
                 <CheckoutLink className="btn btn-red">Quero entrar no método<Arrow /></CheckoutLink>
               </div>
               <ul className="hero-facts h-in" style={delay(480)}>
-                <li><b>12x</b> de R$ 29,90</li><li><b>7 dias</b> de garantia</li><li><b>11</b> módulos</li>
+                <li><b>12x</b> de R$ 19,90</li><li><b>7 dias</b> de garantia</li><li><b>11</b> módulos</li>
               </ul>
             </div>
             <div className="hero-media">
