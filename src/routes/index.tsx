@@ -153,7 +153,6 @@ function Index() {
               <p className="lede h-in" style={delay(340)}>Mesmo do zero e sem largar o emprego. Aprenda a fazer, precificar e divulgar suas pizzas para quem mora perto, com um pizzaiolo e um gestor de tráfego tirando suas dúvidas pelo WhatsApp.</p>
               <div className="actions h-in" style={delay(420)}>
                 <CheckoutLink className="btn btn-red">Quero entrar no método<Arrow /></CheckoutLink>
-                <a className="btn btn-line" href="#cardapio">Ver o que você aprende</a>
               </div>
               <ul className="hero-facts h-in" style={delay(480)}>
                 <li><b>12x</b> de R$ 29,90</li><li><b>7 dias</b> de garantia</li><li><b>11</b> módulos</li>
