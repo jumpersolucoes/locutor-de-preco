@@ -1,15 +1,16 @@
-import { MessageCircleQuestion, Minus, Plus } from "lucide-react";
+import type { CSSProperties } from "react";
+
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const questions = [
   {
     question: "Preciso abrir um MEI para começar?",
-    answer: "Para cadastrar seu delivery na 99Food, você precisa de um CNPJ. No iFood, o cadastro com CPF está disponível em algumas regiões, conforme as condições da plataforma. O MEI pode ser uma opção de formalização para quem atende aos requisitos. A abertura é gratuita e feita pela internet, no Portal do Empreendedor. Se decidir encerrar, a baixa também pode ser solicitada online, com a regularização das obrigações e declarações devidas.",
-    link: { label: "Acessar o Portal do Empreendedor", href: "https://www.gov.br/mei" },
+    answer: "Para cadastrar seu delivery na 99Food, você precisa de um CNPJ. No iFood, o cadastro com CPF está disponível em algumas regiões, conforme as condições da plataforma. O MEI pode ser uma opção de formalização para quem atende aos requisitos. A abertura é gratuita e feita pela internet, no Portal do Empreendedor. Se decidir encerrar, a baixa também pode ser pedida online, com a regularização das obrigações e declarações devidas.",
+    link: { label: "Acessar o Portal do Empreendedor ↗", href: "https://www.gov.br/mei" },
   },
   {
     question: "Preciso comprar um forno especial?",
-    answer: "Você pode começar usando o forno do seu fogão. Para ganhar produtividade e ter mais controle sobre o preparo, recomendamos considerar um forno paulistano ou similar, adequado para pizzas. Você pode pesquisar opções usadas na OLX e no Facebook Marketplace, comparando preços e condições de conservação.",
+    answer: "Você pode começar usando o forno do seu fogão. Para ganhar produtividade e ter mais controle sobre o preparo, recomendamos considerar um forno paulistano ou similar, adequado para pizzas. Dá para pesquisar opções usadas na OLX e no Facebook Marketplace, comparando preços e estado de conservação.",
   },
   {
     question: "Vou precisar de um investimento inicial?",
@@ -27,35 +28,24 @@ const questions = [
 
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-title" className="bg-cream px-5 py-16 text-espresso md:py-20">
-      <div className="mx-auto max-w-3xl">
-        <div className="flex items-center gap-3 md:gap-4">
-          <MessageCircleQuestion aria-hidden="true" className="h-10 w-10 shrink-0 text-gold md:h-12 md:w-12" />
-          <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">Ainda tem dúvidas?</h2>
-        </div>
-        <p className="mt-4 text-lg text-muted-foreground">Antes de decidir, confira os detalhes sobre estrutura, investimento e divulgação.</p>
-        <Accordion type="single" collapsible className="mt-8 border-t border-gold/40">
-          {questions.map(({ question, answer, link }, index) => (
-            <AccordionItem key={question} value={`faq-${index}`} className="border-gold/40">
-              <AccordionTrigger
-                className="group gap-5 py-6 text-base font-bold leading-relaxed text-espresso hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-cream md:text-lg"
-                icon={
-                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
-                    <Plus className="h-5 w-5 group-data-[state=open]:hidden" />
-                    <Minus className="hidden h-5 w-5 group-data-[state=open]:block" />
-                  </span>
-                }
-              >
-                {question}
-              </AccordionTrigger>
-              <AccordionContent className="pb-6 pr-1 text-base leading-relaxed text-muted-foreground md:pr-12">
-                <p>{answer}</p>
-                {link && <a href={link.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-bold text-espresso underline decoration-gold underline-offset-4 focus-visible:outline-gold">{link.label}</a>}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+    <div className="faq">
+      <div className="faq-side" data-reveal="">
+        <h3 className="display h3">Ainda tem <em>dúvidas?</em></h3>
+        <p>Confira os detalhes sobre estrutura, investimento e divulgação.</p>
       </div>
-    </section>
+      <Accordion type="single" collapsible className="qa-list" data-reveal="" style={{ "--d": "80ms" } as CSSProperties}>
+        {questions.map(({ question, answer, link }, index) => (
+          <AccordionItem key={question} value={`faq-${index}`} className="qa">
+            <AccordionTrigger className="qa-summary" icon={<span aria-hidden="true" className="qa-icon" />}>
+              {question}
+            </AccordionTrigger>
+            <AccordionContent className="qa-a">
+              <p>{answer}</p>
+              {link && <p><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></p>}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
   );
 }

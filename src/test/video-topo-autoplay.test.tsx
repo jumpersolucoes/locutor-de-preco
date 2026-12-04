@@ -1,18 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 
 import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
+const TOP_VIDEO = "Vídeo de abertura do Método Pizza e Renda, 30 segundos";
 
-const TOP_VIDEO = "Apresentação do Método Pizza e Renda";
-
-// O usuário pediu que o primeiro vídeo já entre produzindo e com áudio.
-// O navegador só libera o início automático se o vídeo entrar silencioso, então
-// ele começa mudo e o som entra no primeiro toque do visitante fora do player.
 describe("Primeiro vídeo do topo", () => {
-  it("entra produzindo sozinho, com controle do player", () => {
+  it("entra produzindo sozinho e começa mudo", () => {
     render(<Page />);
     const video = screen.getByLabelText(TOP_VIDEO) as HTMLVideoElement;
     expect(video.autoplay).toBe(true);
@@ -21,24 +17,16 @@ describe("Primeiro vídeo do topo", () => {
     expect(video.getAttribute("preload")).toBe("auto");
   });
 
-  it("liga o som no primeiro toque do visitante fora do player", () => {
+  it("liga e desliga o som pelo botão do vídeo", () => {
     render(<Page />);
     const video = screen.getByLabelText(TOP_VIDEO) as HTMLVideoElement;
-    window.dispatchEvent(new Event("pointerdown"));
+    const frame = video.parentElement as HTMLElement;
+    const button = frame.querySelector("button[data-sound]") as HTMLButtonElement;
+    expect(button.textContent).toBe("Ativar som");
+    fireEvent.click(button);
     expect(video.muted).toBe(false);
-  });
-
-  it("liga o som ao rolar a página", () => {
-    render(<Page />);
-    const video = screen.getByLabelText(TOP_VIDEO) as HTMLVideoElement;
-    window.dispatchEvent(new Event("wheel"));
-    expect(video.muted).toBe(false);
-  });
-
-  it("deixa o controle do player decidir quando o clique é nele", () => {
-    render(<Page />);
-    const video = screen.getByLabelText(TOP_VIDEO) as HTMLVideoElement;
-    video.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    expect(button.textContent).toBe("Som ligado");
+    fireEvent.click(button);
     expect(video.muted).toBe(true);
   });
 });

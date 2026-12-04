@@ -1,4 +1,8 @@
 # Tasks
+- [x] Diagnose and fix the current preview/build failure from the latest commits with native static prerendering.
+- [x] Rebuild the home page to match https://pizzaerenda-site.vercel.app/ while preserving existing videos, Kiwify checkout, InitiateCheckout tracking and cookie consent controls.
+- [x] Verify the redesigned page, purchase flow and responsive layout on desktop and mobile.
+- [ ] Confirm the next GitHub Actions/Hostinger deployment after this commit is pushed (requires the external workflow run).
 - [x] Add and verify the FAQ section.
 - [x] Add the financial-results disclaimer in the seven-day guarantee.
 - [x] Swap the footer logo for the new Jumper Solutions mark.

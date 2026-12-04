@@ -14,5 +14,9 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // These public pages have the same HTML for every visitor. Native prerendering
+    // replaces the fragile runtime import previously used by the Hostinger workflow.
+    pages: [{ path: "/" }, { path: "/politica-de-privacidade" }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });

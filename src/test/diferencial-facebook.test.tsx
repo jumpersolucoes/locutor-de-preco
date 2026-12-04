@@ -6,19 +6,18 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// O usuário pediu para manter só o título e a frase do passo a passo, sem os cartões.
-describe("Nosso diferencial: só o aviso do clique por clique", () => {
-  it("mantém o título e a frase do passo a passo do Facebook", () => {
+describe("Nosso diferencial", () => {
+  it("apresenta o passo a passo real do Facebook", () => {
     render(<Page />);
-    expect(screen.getByText("A tela real do Facebook, clique por clique")).toBeTruthy();
-    expect(screen.getByText("Você acompanha cada clique junto com a aula, bem de perto. É muito fácil de acompanhar.")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "A tela real do Facebook, clique por clique." })).toBeTruthy();
+    expect(screen.getByText(/Veja como esse caminho funciona na prática com o Gil, fundador do método/)).toBeTruthy();
+    expect(screen.getByLabelText("Gil, fundador do método, explica como funcionam os anúncios para a região, 1 minuto e 50 segundos")).toBeTruthy();
   });
 
-  it("não mostra mais os cartões de passo a passo", () => {
+  it("mostra os três passos da divulgação", () => {
     render(<Page />);
-    expect(screen.queryByText("Abra o Gerenciador de Anúncios")).toBeNull();
-    expect(screen.queryByText("Escolha o objetivo do anúncio")).toBeNull();
-    expect(screen.queryByText("Defina a região e o orçamento")).toBeNull();
-    expect(screen.queryByText("Publique e acompanhe os pedidos")).toBeNull();
+    expect(screen.getByText("Crie o anúncio")).toBeTruthy();
+    expect(screen.getByText("Escolha a região")).toBeTruthy();
+    expect(screen.getByText("Acompanhe os resultados")).toBeTruthy();
   });
 });

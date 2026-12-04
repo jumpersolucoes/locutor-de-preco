@@ -6,20 +6,16 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// O usuário pediu o botão de som fora da página: o vídeo de preparo continua
-// no ar sem som e sem botão, e o controle do próprio player fica disponível.
-describe("Som do vídeo do topo", () => {
-  it("não mostra mais o botão de som", () => {
+describe("Controles de som dos vídeos", () => {
+  it("oferece o botão Ativar som nos quatro vídeos mantidos", () => {
     render(<Page />);
-    expect(screen.queryByRole("button", { name: /som do vídeo/i })).toBeNull();
-    expect(screen.queryByText("Ativar som do vídeo")).toBeNull();
-    expect(screen.queryByText("Som ligado, tocar para silenciar")).toBeNull();
+    expect(screen.getAllByRole("button", { name: "Ativar som" })).toHaveLength(4);
   });
 
-  it("mantém o vídeo de preparo no ar sem som", () => {
+  it("mantém o vídeo de preparo sem som até a escolha do visitante", () => {
     render(<Page />);
-    const video = screen.getByLabelText("Pizza artesanal sendo preparada numa cozinha de casa") as HTMLVideoElement;
+    const video = screen.getByLabelText("Preparo de uma pizza: recheio sendo distribuído sobre a massa, 23 segundos") as HTMLVideoElement;
     expect(video.muted).toBe(true);
-    expect(video.autoplay).toBe(true);
+    expect(video.getAttribute("playsinline")).not.toBeNull();
   });
 });

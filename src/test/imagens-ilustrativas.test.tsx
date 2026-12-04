@@ -6,10 +6,11 @@ import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
 
-// The user asked for a small "Imagens ilustrativas" notice on every image that shows a pizza.
-describe("Aviso de imagens ilustrativas", () => {
-  it("aparece uma vez em cada imagem com pizza (hero e diferencial)", () => {
+describe("Avisos de exemplos ilustrativos", () => {
+  it("identifica o anúncio e os pedidos simulados como ilustrativos", () => {
     render(<Page />);
-    expect(screen.getAllByText("Imagens ilustrativas")).toHaveLength(2);
+    expect(screen.getByText("Imagem ilustrativa")).toBeTruthy();
+    expect(screen.getByText("Exemplo ilustrativo")).toBeTruthy();
+    expect(screen.getByAltText("Celular mostrando um anúncio patrocinado de uma pizzaria de bairro no Facebook")).toBeTruthy();
   });
 });
