@@ -186,7 +186,7 @@ function Index() {
           <div className="wrap">
             <div className="market-head">
               <Kicker number="02">O mercado</Kicker>
-              <p className="why" data-reveal="" style={delay(40)}><em>E por que pizza?</em> Porque é um mercado bilionário no Brasil.</p>
+              <p className="why" data-reveal="" style={delay(40)}><em>E por que pizza?</em> Porque é um mercado bilionário no Brasil e um dos produtos com maior margem de lucro no ramo alimentício.</p>
               <h2 className="display h2" data-reveal="" style={delay(100)}>Neste fim de semana, alguém do seu bairro vai pedir uma pizza. <em>Pode ser a sua.</em></h2>
             </div>
             <div className="stats">
