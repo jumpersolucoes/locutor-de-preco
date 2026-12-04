@@ -38,3 +38,4 @@
 - [x] Make the first video start playing automatically when the site loads.
 - [x] Put the founder's own story video (video_capa_editado.mp4) in the founder section; verify desktop/mobile.
 - [x] Change the offer price to 12x de R$ 29,90; verify desktop/mobile.
+- [x] Remove the "Ver o que você aprende" button from the opening section; verify desktop/mobile.
