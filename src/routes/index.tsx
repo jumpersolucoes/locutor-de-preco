@@ -233,6 +233,10 @@ function Index() {
               <p>Essas dúvidas fazem parte da decisão. Por isso o começo precisa ser organizado: saber o que comprar, quanto produzir e quanto cobrar antes de aceitar os pedidos.</p>
               <p className="pullline">E não basta a pizza ficar boa. Quem mora perto precisa descobrir que você está vendendo.</p>
             </div>
+            <aside className="mind-answer" data-reveal="" aria-label="Onde você quer estar daqui a 10 anos">
+              <p className="pullline">Mas, no fundo, você sabe: continuando no mesmo lugar, os sonhos continuam esperando.</p>
+              <p>Mudar de vida não começa num dia perfeito. Começa com uma atitude, e ela pode ser tomada hoje. Então pense com calma: onde você quer estar daqui a 10 anos?</p>
+            </aside>
           </div>
         </section>
 
